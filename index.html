@@ -50,7 +50,7 @@
   /* Transatlantic Ribbon */
   .transatlantic-ribbon {
     height: 7px;
-    background: linear-gradient(90deg, var(--uk-navy) 0%, var(--uk-navy) 32%, var(--uk-red) 32%, var(--uk-red) 48%, #FFFFFF 48%, #FFFFFF 52%, var(--us-red) 52%, var(--us-red) 68%, var(--us-navy) 68%, var(--us-navy) 100%);
+    background: linear-gradient(90deg, var(--uk-navy) 0%, var(--uk-navy) 32%, var(--uk-red) 32%, var(--uk-red) 48%, #FFFFFF 48%, #FFFFFF 52%, var(--us-red) 52%, var(--us-red) 68%, var(--uk-navy) 68%, var(--uk-navy) 100%);
     border-bottom: 1px solid rgba(197, 160, 89, 0.5);
   }
 
@@ -1240,7 +1240,7 @@
     </button>
     <button type="button" class="stage-tab" data-stage-btn="4">
       <span class="time-tag">35–45 min · Stage 4</span>
-      <span class="tab-title">4. Proofread &amp; Export</span>
+      <span class="tab-title">4. Proofread &amp; PDF</span>
     </button>
   </nav>
 
@@ -1417,7 +1417,7 @@
       </div>
       <div>
         <button type="button" class="btn-secondary btn-sm" data-goto-stage="2">← Stage 2</button>
-        <button type="button" class="btn-primary btn-sm" data-goto-stage="4">Next: Proofread &amp; Export →</button>
+        <button type="button" class="btn-primary btn-sm" data-goto-stage="4">Next: Proofread &amp; PDF →</button>
       </div>
     </div>
 
@@ -1489,7 +1489,7 @@
     <div class="card-header">
       <div class="card-title-group">
         <span class="step-badge">35–45 min</span>
-        <h2>Stage 4 · Critical Proofreading, Self-Assessment &amp; Pearltrees Export</h2>
+        <h2>Stage 4 · Critical Proofreading, Self-Assessment &amp; Pearltrees PDF Export</h2>
       </div>
       <div style="display: flex; align-items: center; gap: 8px;">
         <span class="stage-pill" id="stage4StatusBadge">In Review</span>
@@ -1498,7 +1498,7 @@
     </div>
 
     <div class="completion-banner" id="completionBanner">
-      <strong>Submission Ready for Pearltrees:</strong> Your work has been marked complete. Use the buttons below to copy your final paragraph or full submission (including your tab-exit log) into your Pearltrees team folder.
+      <strong>Submission Ready for Pearltrees:</strong> Your work has been marked complete. Download your sealed PDF worksheet below to upload directly into your Pearltrees team folder.
     </div>
 
     <div class="stage4-grid">
@@ -1548,7 +1548,7 @@
         </div>
       </div>
 
-      <!-- Right Column: C1 Checklist & Export -->
+      <!-- Right Column: C1 Checklist & PDF Export -->
       <div>
         <h3 style="margin: 0 0 10px; font-size: 1rem; color: var(--uk-navy);">C1 Quality Assurance Checklist</h3>
 
@@ -1592,26 +1592,25 @@
           </div>
         </label>
 
-        <!-- Export & Pearltrees Panel -->
+        <!-- PDF Export & Pearltrees Panel -->
         <div class="export-panel">
           <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
-            <strong style="color: var(--uk-navy); font-size: 0.95rem;">Pearltrees Submission &amp; Integrity Log</strong>
+            <strong style="color: var(--uk-navy); font-size: 0.95rem;">Pearltrees PDF Submission &amp; Integrity Audit</strong>
             <span style="font-size: 0.81rem; font-weight: 700; color: var(--uk-red);">Tab exits recorded: <span id="exportTabExits">0</span></span>
           </div>
           <p style="font-size: 0.82rem; color: var(--ink-soft); margin: 6px 0 10px;">
-            Your copied submission automatically appends your tab-exit count and spelling consistency status for your Pearltrees team folder.
+            Export your work as a <strong>sealed PDF worksheet</strong> (embedding your final paragraph, notes, spelling audit, tab-exit log, and verification code) to drop straight into your Pearltrees team folder.
           </p>
 
           <div class="export-actions">
-            <button type="button" class="btn-crimson" id="markCompleteBtn">Complete &amp; Ready for Pearltrees</button>
-            <button type="button" class="btn-primary" id="copyFullBtn">Copy Full Submission + Tab-Exit Log</button>
-            <button type="button" class="btn-secondary" id="copyParagraphOnlyBtn">Copy Final Paragraph Only</button>
-            <button type="button" class="btn-secondary" id="downloadTxtBtn">Download Complete Worksheet (.txt)</button>
+            <button type="button" class="btn-crimson" id="downloadPdfBtn">Download Sealed PDF Worksheet (.pdf)</button>
+            <button type="button" class="btn-primary" id="markCompleteBtn">Mark Complete &amp; Ready</button>
+            <button type="button" class="btn-secondary" id="copyParagraphOnlyBtn">Copy Final Paragraph + Audit Stamp</button>
           </div>
 
           <div class="fallback-copy-box" id="fallbackCopyBox">
             <label for="fallbackCopyTextarea" style="display: block; font-size: 0.79rem; font-weight: 700; color: var(--uk-navy); margin-bottom: 4px;">
-              Ready-to-copy submission box (press Ctrl+C / Cmd+C if needed):
+              Ready-to-copy paragraph + audit stamp (press Ctrl+C / Cmd+C if needed):
             </label>
             <textarea id="fallbackCopyTextarea" readonly></textarea>
           </div>
@@ -1664,7 +1663,7 @@
   </div>
 </div>
 
-<div class="toast" id="toast">Copied to clipboard</div>
+<div class="toast" id="toast">Ready</div>
 
 <script>
 (function () {
@@ -2026,7 +2025,7 @@
   /* =========================================================
      2. STATE & PERSISTENCE
   ========================================================= */
-  const STORAGE_KEY = "amc_transatlantic_workshop_v1";
+  const STORAGE_KEY = "amc_transatlantic_workshop_v2";
 
   let state = {
     activeStage: 1,
@@ -2080,7 +2079,7 @@
     el.textContent = msg;
     el.classList.add("show");
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+    toastTimer = setTimeout(() => el.classList.remove("show"), 2800);
   }
 
   /* =========================================================
@@ -2172,13 +2171,13 @@
           showToast("15 minutes elapsed — time to begin Stage 3 (Writing).");
         } else if (elapsed === 35 * 60 && !alertedMilestones.has(35)) {
           alertedMilestones.add(35);
-          showToast("35 minutes elapsed — move to Stage 4 for proofreading.");
+          showToast("35 minutes elapsed — move to Stage 4 for proofreading & PDF export.");
         }
       } else {
         clearInterval(timerInterval);
         timerRunning = false;
         btn.textContent = "Finished";
-        showToast("45 minutes complete! Finalise your proofreading and copy for Pearltrees.");
+        showToast("45 minutes complete! Export your sealed PDF for Pearltrees.");
       }
     }, 1000);
   }
@@ -2299,7 +2298,6 @@
     showToast(`Inserted "${currentPopoverEntry.term}" into your paragraph.`);
   });
 
-  /* Delegated click handler for all underlined dictionary terms */
   document.addEventListener("click", (e) => {
     const termEl = e.target.closest(".dict-term, [data-dict-term], [data-term]");
     if (termEl) {
@@ -2315,7 +2313,6 @@
     }
   });
 
-  /* Persistent UK Dictionary Drawer */
   let activeDictCat = "All";
 
   function renderDictionaryDrawer() {
@@ -2409,7 +2406,6 @@
     });
   });
 
-  /* Build Stage 3 Lexical Bank Chips */
   function buildLexicalChips() {
     const container = document.getElementById("lexicalBankChips");
     container.innerHTML = LEXICAL_CHIPS.map(
@@ -2437,7 +2433,6 @@
     openDictionaryPopover(selected, e.currentTarget);
   });
 
-  /* Stage 3 Side Panel Tabs */
   document.querySelectorAll("[data-side-tab]").forEach((btn) => {
     btn.addEventListener("click", () => {
       document.querySelectorAll("[data-side-tab]").forEach((b) => b.classList.remove("active"));
@@ -2528,13 +2523,11 @@
       status.style.color = "#C8102E";
     }
 
-    /* Live spelling hint */
     const sp = analyseSpellingConsistency(text);
     const hintEl = document.getElementById("liveSpellingHint");
     hintEl.textContent = sp.label;
     hintEl.style.color = sp.status === "mixed" ? "#B45309" : sp.status === "none" ? "var(--muted)" : "#15803D";
 
-    /* Non-generative Paragraph Coach */
     const coach = document.getElementById("paragraphCoachList");
     const tips = [];
     const sentences = text.split(/[.!?]+/).filter((s) => s.trim().length > 0);
@@ -2564,7 +2557,7 @@
   }
 
   /* =========================================================
-     10. STAGE 4 PREVIEW, HIGHLIGHTER, CHECKLIST & EXPORT
+     10. STAGE 4 PREVIEW, HIGHLIGHTER & SEALED PDF GENERATOR
   ========================================================= */
   function escapeHtml(str) {
     return str
@@ -2596,13 +2589,11 @@
       previewBox.innerHTML = safeHtml;
     }
 
-    /* Update Spelling Consistency Detector in Stage 4 */
     const sp = analyseSpellingConsistency(text);
     const spEl = document.getElementById("spellingDetectorStatus");
     spEl.textContent = sp.label;
     spEl.className = "spelling-status " + (sp.status === "mixed" ? "warn" : sp.status === "none" ? "neutral" : "ok");
 
-    /* Update Completion Status */
     const badge = document.getElementById("stage4StatusBadge");
     const banner = document.getElementById("completionBanner");
     if (state.completed) {
@@ -2620,7 +2611,6 @@
     }
   }
 
-  /* Toggle Inline Edit in Stage 4 */
   let inlineEditing = false;
   document.getElementById("toggleInlineEditBtn").addEventListener("click", () => {
     const previewBox = document.getElementById("draftPreviewBox");
@@ -2657,42 +2647,211 @@
     state.completed = true;
     saveState();
     refreshStage4Preview();
-    showToast("Marked complete! Your copy and download buttons are ready below.");
+    showToast("Marked complete! Click 'Download Sealed PDF Worksheet (.pdf)' for Pearltrees.");
   });
 
-  /* Build Pearltrees Submission Text */
-  function buildFullSubmissionText() {
+  /* Compute tamper-evident integrity seal code */
+  function computeIntegritySeal() {
+    const raw = [
+      state.studentName.trim(),
+      state.studentClass.trim(),
+      String(state.tabExits || 0),
+      String(countWords(state.essayDraft || "")),
+      (state.essayDraft || "").trim().slice(0, 80)
+    ].join("|");
+    let hash = 2166136261;
+    for (let i = 0; i < raw.length; i++) {
+      hash ^= raw.charCodeAt(i);
+      hash = Math.imul(hash, 16777619);
+    }
+    return `AMC-${(hash >>> 0).toString(16).toUpperCase().padStart(8, "0")}-E${state.tabExits || 0}`;
+  }
+
+  /* Sanitise text to WinAnsi / ASCII-safe PDF characters */
+  function toPdfAscii(str) {
+    return (str || "")
+      .replace(/[’‘]/g, "'")
+      .replace(/[“”]/g, '"')
+      .replace(/[—–]/g, "-")
+      .replace(/…/g, "...")
+      .replace(/·/g, "|")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^\x20-\x7E\n]/g, " ");
+  }
+
+  function escapePdfStr(str) {
+    return str.replace(/\\/g, "\\\\").replace(/\(/g, "\\(").replace(/\)/g, "\\)");
+  }
+
+  function wrapPdfLines(text, maxChars) {
+    const clean = toPdfAscii(text);
+    const rawLines = clean.split(/\r?\n/);
+    const out = [];
+    rawLines.forEach((rawLine) => {
+      const trimmed = rawLine.trim();
+      if (!trimmed) {
+        out.push("");
+        return;
+      }
+      const words = trimmed.split(/\s+/);
+      let current = "";
+      words.forEach((w) => {
+        if (!current) {
+          current = w;
+        } else if (current.length + 1 + w.length <= maxChars) {
+          current += " " + w;
+        } else {
+          out.push(current);
+          current = w;
+        }
+      });
+      if (current) out.push(current);
+    });
+    return out;
+  }
+
+  /* Self-contained client-side multi-page PDF generator */
+  function generateSealedPdfBlob() {
     const sp = analyseSpellingConsistency(state.essayDraft || "");
     const words = countWords(state.essayDraft || "");
-    const exitLog = state.exitTimestamps.length ? state.exitTimestamps.join(", ") : "None";
-    return [
-      "============================================================",
-      "TERMINALE AMC · COMPARATIVE IMPERIALISM WORKSHOP (UK & US)",
-      "============================================================",
-      `Student: ${state.studentName.trim() || "Not specified"}`,
-      `Class: ${state.studentClass.trim() || "Not specified"}`,
-      `Status: ${state.completed ? "Completed" : "Draft / In Review"}`,
-      `Word Count: ${words} words (Target: 180–220)`,
-      `Spelling Variety Audit: ${sp.label}`,
-      `Tab Exits Recorded: ${state.tabExits || 0} [${exitLog}]`,
-      "",
-      "--- FINAL ANALYTICAL PARAGRAPH ---",
-      state.essayDraft.trim() || "[No paragraph written yet]",
-      "",
-      "--- STAGE 1: COMPARATIVE ANGLE & VIDEO NOTES ---",
-      `Comparative Angle: ${state.comparativeAngle.trim() || "-"}`,
-      `[UK] Drivers: ${state.ukDrivers.trim() || "-"}`,
-      `[UK] Tools: ${state.ukTools.trim() || "-"}`,
-      `[UK] Limits/Legacy: ${state.ukLimits.trim() || "-"}`,
-      `[US] Drivers: ${state.usDrivers.trim() || "-"}`,
-      `[US] Tools: ${state.usTools.trim() || "-"}`,
-      `[US] Turning Point/Legacy: ${state.usLimits.trim() || "-"}`,
-      "",
-      "--- STAGE 2: TWO-BLOCK OUTLINE ---",
-      `Block 1 (Comparison):\n${state.outlineBlock1.trim() || "-"}`,
-      `Block 2 (Contemporary Echo):\n${state.outlineBlock2.trim() || "-"}`
+    const seal = computeIntegritySeal();
+    const generatedAt = new Date().toLocaleString("en-GB", {
+      dateStyle: "medium",
+      timeStyle: "short"
+    });
+    const exitLog = state.exitTimestamps.length ? state.exitTimestamps.join(", ") : "None recorded";
+
+    const lines = [];
+    const addSection = (title, bodyText, indent = "") => {
+      lines.push({ text: title, bold: true, color: "navy" });
+      const wrapped = wrapPdfLines(bodyText || "-", 84);
+      wrapped.forEach((l) => lines.push({ text: indent + l, bold: false, color: "ink" }));
+      lines.push({ text: "", bold: false, color: "ink" });
+    };
+
+    lines.push({ text: "TERMINALE AMC | COMPARATIVE IMPERIALISM WORKSHOP (UK & US)", bold: true, color: "navy" });
+    lines.push({ text: `Generated: ${generatedAt}  |  Verification Seal: ${seal}`, bold: true, color: "crimson" });
+    lines.push({ text: "----------------------------------------------------------------------------------------", bold: false, color: "muted" });
+    lines.push({ text: `Student: ${toPdfAscii(state.studentName.trim() || "Not specified")}    |    Class: ${toPdfAscii(state.studentClass.trim() || "Not specified")}`, bold: true, color: "ink" });
+    lines.push({ text: `Status: ${state.completed ? "Completed & Ready for Pearltrees" : "Draft / In Review"}    |    Word Count: ${words} words (Target: 180-220)`, bold: false, color: "ink" });
+    lines.push({ text: `Spelling Variety Audit: ${toPdfAscii(sp.label)}`, bold: false, color: "ink" });
+    lines.push({ text: `Tab-Exit Integrity Log: ${state.tabExits || 0} tab exit(s) recorded [${toPdfAscii(exitLog)}]`, bold: true, color: (state.tabExits || 0) > 0 ? "crimson" : "navy" });
+    lines.push({ text: "----------------------------------------------------------------------------------------", bold: false, color: "muted" });
+    lines.push({ text: "", bold: false, color: "ink" });
+
+    addSection("FINAL ANALYTICAL PARAGRAPH", state.essayDraft.trim() || "[No paragraph written yet]");
+    addSection("STAGE 1 | COMPARATIVE ANGLE (THESIS)", state.comparativeAngle.trim() || "-");
+    addSection(
+      "STAGE 1 | VIDEO 1 NOTES (THE BRITISH EMPIRE)",
+      `1. Drivers: ${state.ukDrivers.trim() || "-"}\n2. Tools of control: ${state.ukTools.trim() || "-"}\n3. Decline & legacy: ${state.ukLimits.trim() || "-"}`
+    );
+    addSection(
+      "STAGE 1 | VIDEO 2 NOTES (AMERICAN IMPERIALISM)",
+      `1. Drivers: ${state.usDrivers.trim() || "-"}\n2. Tools of control: ${state.usTools.trim() || "-"}\n3. Turning point & legacy: ${state.usLimits.trim() || "-"}`
+    );
+    addSection(
+      "STAGE 2 | TWO-BLOCK ANALYTICAL OUTLINE",
+      `Block 1 (Comparative Dynamics):\n${state.outlineBlock1.trim() || "-"}\n\nBlock 2 (Contemporary Echo):\n${state.outlineBlock2.trim() || "-"}`
+    );
+
+    const checkedLabels = [
+      state.checks.chk1 ? "[X] 1. Genuine Cross-Referencing (Synthesis)" : "[ ] 1. Genuine Cross-Referencing (Synthesis)",
+      state.checks.chk2 ? "[X] 2. Conceptual Precision (AMC)" : "[ ] 2. Conceptual Precision (AMC)",
+      state.checks.chk3 ? "[X] 3. Nuanced & Balanced Argumentation" : "[ ] 3. Nuanced & Balanced Argumentation",
+      state.checks.chk4 ? "[X] 4. Syntactic Variety & Spelling Consistency" : "[ ] 4. Syntactic Variety & Spelling Consistency",
+      state.checks.chk5 ? "[X] 5. Target Word Count (180-220 Words)" : "[ ] 5. Target Word Count (180-220 Words)"
     ].join("\n");
+    addSection("STAGE 4 | C1 QUALITY ASSURANCE SELF-CHECKLIST", checkedLabels);
+
+    /* Paginate into A4 pages (595 x 842 pt) */
+    const linesPerPage = 48;
+    const pages = [];
+    for (let i = 0; i < lines.length; i += linesPerPage) {
+      pages.push(lines.slice(i, i + linesPerPage));
+    }
+    if (pages.length === 0) pages.push([{ text: "", bold: false, color: "ink" }]);
+
+    const objects = [];
+    const addObj = (content) => {
+      objects.push(content);
+      return objects.length;
+    };
+
+    const catalogId = addObj("");
+    const pagesId = addObj("");
+    const fontRegularId = addObj("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>");
+    const fontBoldId = addObj("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>");
+
+    const pageIds = [];
+
+    pages.forEach((pageLines, pageIdx) => {
+      const ops = [];
+      /* Top transatlantic header bar */
+      ops.push("0.004 0.129 0.412 rg 42 802 255 6 re f");
+      ops.push("0.784 0.063 0.180 rg 297 802 256 6 re f");
+
+      let y = 780;
+      pageLines.forEach((item) => {
+        if (item.color === "navy") ops.push("0.004 0.129 0.412 rg");
+        else if (item.color === "crimson") ops.push("0.784 0.063 0.180 rg");
+        else if (item.color === "muted") ops.push("0.45 0.50 0.58 rg");
+        else ops.push("0.08 0.10 0.15 rg");
+
+        const fontRef = item.bold ? "/F2" : "/F1";
+        const fontSize = item.bold ? 10 : 9.5;
+        ops.push(`BT ${fontRef} ${fontSize} Tf 45 ${y} Td (${escapePdfStr(item.text)}) Tj ET`);
+        y -= 14.5;
+      });
+
+      /* Footer with page number and integrity seal */
+      ops.push("0.45 0.50 0.58 rg");
+      ops.push(
+        `BT /F1 8 Tf 45 28 Td (${escapePdfStr(`Page ${pageIdx + 1} of ${pages.length}  |  Tab Exits: ${state.tabExits || 0}  |  Seal: ${seal}`)}) Tj ET`
+      );
+
+      const streamData = ops.join("\n");
+      const contentId = addObj(`<< /Length ${streamData.length} >>\nstream\n${streamData}\nendstream`);
+      const pageId = addObj(
+        `<< /Type /Page /Parent ${pagesId} 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 ${fontRegularId} 0 R /F2 ${fontBoldId} 0 R >> >> /Contents ${contentId} 0 R >>`
+      );
+      pageIds.push(pageId);
+    });
+
+    objects[catalogId - 1] = `<< /Type /Catalog /Pages ${pagesId} 0 R >>`;
+    objects[pagesId - 1] = `<< /Type /Pages /Kids [${pageIds.map((id) => `${id} 0 R`).join(" ")}] /Count ${pageIds.length} >>`;
+
+    let pdf = "%PDF-1.4\n";
+    const offsets = [0];
+    objects.forEach((objBody, idx) => {
+      offsets.push(pdf.length);
+      pdf += `${idx + 1} 0 obj\n${objBody}\nendobj\n`;
+    });
+
+    const xrefStart = pdf.length;
+    pdf += `xref\n0 ${objects.length + 1}\n`;
+    pdf += "0000000000 65535 f \n";
+    for (let i = 1; i < offsets.length; i++) {
+      pdf += `${String(offsets[i]).padStart(10, "0")} 00000 n \n`;
+    }
+    pdf += `trailer\n<< /Size ${objects.length + 1} /Root ${catalogId} 0 R >>\nstartxref\n${xrefStart}\n%%EOF`;
+
+    return new Blob([pdf], { type: "application/pdf" });
   }
+
+  document.getElementById("downloadPdfBtn").addEventListener("click", () => {
+    const blob = generateSealedPdfBlob();
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    const safeName = (state.studentName.trim() || "student").replace(/[^a-z0-9_-]/gi, "_");
+    a.href = url;
+    a.download = `AMC_Imperialism_${safeName}.pdf`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    showToast("Sealed PDF worksheet downloaded! Upload it to your Pearltrees folder.");
+  });
 
   function copyWithFallback(textToCopy, successMessage) {
     const fallbackBox = document.getElementById("fallbackCopyBox");
@@ -2716,30 +2875,12 @@
     }
   }
 
-  document.getElementById("copyFullBtn").addEventListener("click", () => {
-    copyWithFallback(buildFullSubmissionText(), "Full submission + tab-exit log copied for Pearltrees!");
-  });
-
   document.getElementById("copyParagraphOnlyBtn").addEventListener("click", () => {
     const sp = analyseSpellingConsistency(state.essayDraft || "");
-    const exitNote = `\n\n[AMC Workshop Log · Words: ${countWords(state.essayDraft || "")} | Tab exits: ${state.tabExits || 0} | ${sp.label}]`;
+    const seal = computeIntegritySeal();
+    const exitNote = `\n\n[AMC Workshop Audit · Words: ${countWords(state.essayDraft || "")} | Tab exits: ${state.tabExits || 0} | ${sp.label} | Seal: ${seal}]`;
     const payload = (state.essayDraft.trim() || "[No paragraph written yet]") + exitNote;
-    copyWithFallback(payload, "Final paragraph + audit footer copied!");
-  });
-
-  document.getElementById("downloadTxtBtn").addEventListener("click", () => {
-    const content = buildFullSubmissionText();
-    const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    const safeName = (state.studentName.trim() || "student").replace(/[^a-z0-9_-]/gi, "_");
-    a.href = url;
-    a.download = `AMC_Imperialism_${safeName}.txt`;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-    showToast("Worksheet downloaded (.txt)!");
+    copyWithFallback(payload, "Final paragraph + verification stamp copied!");
   });
 
   /* =========================================================
