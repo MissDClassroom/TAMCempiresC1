@@ -1,2971 +1,735 @@
 <!DOCTYPE html>
-<html lang="en-GB">
+<html lang="fr">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>AMC Workshop · Comparative Imperialism (UK &amp; US)</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From B2 to C1 · Imperialism</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400&family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --uk-navy: #012169;
-    --us-navy: #0A3161;
-    --uk-red: #C8102E;
-    --us-red: #B31942;
-    --brass: #C5A059;
-    --brass-soft: #F6EFE0;
-    --bg: #F4F6FA;
-    --surface: #FFFFFF;
-    --surface-muted: #F8FAFC;
-    --ink: #0F172A;
-    --ink-soft: #334155;
-    --muted: #64748B;
-    --border: #CBD5E1;
-    --border-soft: #E2E8F0;
-    --ok: #15803D;
-    --ok-bg: #F0FDF4;
-    --warn: #B45309;
-    --warn-bg: #FFFBEB;
-    --shadow-sm: 0 1px 3px rgba(1, 33, 105, 0.07);
-    --shadow-md: 0 8px 24px rgba(1, 33, 105, 0.12);
-    --shadow-lg: 0 18px 40px rgba(1, 33, 105, 0.22);
-    --radius: 12px;
-  }
-
-  * {
-    box-sizing: border-box;
-  }
-
-  body {
-    margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    background-color: var(--bg);
-    background-image:
-      linear-gradient(to right, rgba(1, 33, 105, 0.03) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(1, 33, 105, 0.03) 1px, transparent 1px);
-    background-size: 32px 32px;
-    color: var(--ink);
-    line-height: 1.55;
-    padding-bottom: 64px;
-  }
-
-  /* Transatlantic Ribbon */
-  .transatlantic-ribbon {
-    height: 7px;
-    background: linear-gradient(90deg, var(--uk-navy) 0%, var(--uk-navy) 32%, var(--uk-red) 32%, var(--uk-red) 48%, #FFFFFF 48%, #FFFFFF 52%, var(--us-red) 52%, var(--us-red) 68%, var(--uk-navy) 68%, var(--uk-navy) 100%);
-    border-bottom: 1px solid rgba(197, 160, 89, 0.5);
-  }
-
-  /* Sticky Utility Bar */
-  .topbar {
-    position: sticky;
-    top: 0;
-    z-index: 900;
-    background: rgba(255, 255, 255, 0.96);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--border);
-    box-shadow: var(--shadow-sm);
-    padding: 10px 18px;
-  }
-
-  .topbar-inner {
-    max-width: 1120px;
-    margin: 0 auto;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-  }
-
-  .brand-pill {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-weight: 700;
-    font-size: 0.92rem;
-    color: var(--uk-navy);
-  }
-
-  .brand-badge {
-    background: linear-gradient(135deg, var(--uk-navy), var(--us-navy));
-    color: #fff;
-    padding: 3px 9px;
-    border-radius: 6px;
-    font-size: 0.76rem;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    border: 1px solid var(--brass);
-  }
-
-  .timer-cluster {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    background: var(--surface-muted);
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    padding: 4px 12px;
-  }
-
-  .timer-display {
-    font-variant-numeric: tabular-nums;
-    font-weight: 800;
-    font-size: 1.05rem;
-    color: var(--uk-navy);
-    min-width: 58px;
-    text-align: center;
-  }
-
-  .stage-pill {
-    font-size: 0.76rem;
-    font-weight: 600;
-    color: var(--us-red);
-    background: #FFF1F2;
-    border: 1px solid #FECDD3;
-    padding: 2px 8px;
-    border-radius: 999px;
-  }
-
-  .topbar-actions {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-
-  .exit-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 0.8rem;
-    font-weight: 600;
-    padding: 5px 10px;
-    border-radius: 8px;
-    background: #F1F5F9;
-    border: 1px solid var(--border);
-    color: var(--ink-soft);
-  }
-
-  .exit-badge.warn {
-    background: var(--warn-bg);
-    border-color: #FCD34D;
-    color: var(--warn);
-  }
-
-  /* Buttons */
-  button {
-    font-family: inherit;
-    cursor: pointer;
-    border-radius: 8px;
-    font-weight: 600;
-    font-size: 0.84rem;
-    transition: all 0.15s ease;
-  }
-
-  .btn-primary {
-    background: var(--uk-navy);
-    color: #fff;
-    border: 1px solid var(--uk-navy);
-    padding: 7px 14px;
-  }
-
-  .btn-primary:hover {
-    background: var(--us-navy);
-  }
-
-  .btn-crimson {
-    background: var(--uk-red);
-    color: #fff;
-    border: 1px solid var(--uk-red);
-    padding: 8px 15px;
-  }
-
-  .btn-crimson:hover {
-    background: var(--us-red);
-  }
-
-  .btn-secondary {
-    background: #fff;
-    color: var(--uk-navy);
-    border: 1px solid var(--border);
-    padding: 6px 12px;
-  }
-
-  .btn-secondary:hover {
-    background: #F1F5F9;
-    border-color: var(--uk-navy);
-  }
-
-  .btn-ghost {
-    background: transparent;
-    color: var(--ink-soft);
-    border: 1px solid transparent;
-    padding: 5px 9px;
-  }
-
-  .btn-ghost:hover {
-    background: #E2E8F0;
-  }
-
-  .btn-sm {
-    padding: 4px 9px;
-    font-size: 0.78rem;
-  }
-
-  /* Container */
-  .container {
-    max-width: 1120px;
-    margin: 22px auto 0;
-    padding: 0 16px;
-  }
-
-  /* Hero Header */
-  .hero {
-    background: linear-gradient(135deg, var(--uk-navy) 0%, #072863 52%, var(--us-navy) 100%);
-    color: #fff;
-    border-radius: 16px;
-    padding: 24px 26px;
-    border: 2px solid var(--brass);
-    box-shadow: var(--shadow-md);
-    position: relative;
-    overflow: hidden;
-    margin-bottom: 20px;
-  }
-
-  .hero-grid {
-    display: grid;
-    grid-template-columns: auto 1fr auto;
-    align-items: center;
-    gap: 18px;
-  }
-
-  .flag-emblem {
-    width: 64px;
-    height: 42px;
-    border-radius: 6px;
-    overflow: hidden;
-    border: 1.5px solid rgba(255, 255, 255, 0.75);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-    flex-shrink: 0;
-  }
-
-  .hero h1 {
-    margin: 0 0 6px;
-    font-size: 1.5rem;
-    letter-spacing: -0.01em;
-    line-height: 1.25;
-  }
-
-  .hero-sub {
-    margin: 0;
-    font-size: 0.92rem;
-    color: #E2E8F0;
-  }
-
-  .hero-notices {
-    margin-top: 16px;
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 10px;
-  }
-
-  .ai-notice {
-    background: rgba(255, 255, 255, 0.11);
-    border-left: 4px solid var(--brass);
-    padding: 11px 14px;
-    border-radius: 8px;
-    font-size: 0.88rem;
-    color: #F8FAFC;
-  }
-
-  .ai-notice strong {
-    color: #FDE68A;
-  }
-
-  .scaffold-details {
-    background: rgba(15, 23, 42, 0.35);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    border-radius: 8px;
-    padding: 8px 13px;
-    font-size: 0.84rem;
-    color: #E2E8F0;
-  }
-
-  .scaffold-details summary {
-    cursor: pointer;
-    font-weight: 600;
-    color: #FDE68A;
-  }
-
-  .scaffold-details p {
-    margin: 8px 0 0;
-  }
-
-  /* Student Meta Strip */
-  .meta-bar {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 12px 16px;
-    margin-bottom: 18px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    box-shadow: var(--shadow-sm);
-  }
-
-  .meta-inputs {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 12px;
-  }
-
-  .meta-inputs label {
-    font-size: 0.83rem;
-    font-weight: 600;
-    color: var(--ink-soft);
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-
-  input[type="text"], textarea {
-    font-family: inherit;
-    font-size: 0.93rem;
-    color: var(--ink);
-    background: #fff;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 8px 11px;
-    transition: border-color 0.15s, box-shadow 0.15s;
-  }
-
-  input[type="text"]:focus, textarea:focus {
-    outline: none;
-    border-color: var(--uk-navy);
-    box-shadow: 0 0 0 3px rgba(1, 33, 105, 0.12);
-  }
-
-  /* Stage Navigation Tabs */
-  .stage-nav {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 10px;
-    margin-bottom: 20px;
-  }
-
-  .stage-tab {
-    background: var(--surface);
-    border: 1.5px solid var(--border);
-    border-radius: var(--radius);
-    padding: 11px 13px;
-    text-align: left;
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-    box-shadow: var(--shadow-sm);
-  }
-
-  .stage-tab .time-tag {
-    font-size: 0.74rem;
-    font-weight: 700;
-    color: var(--uk-red);
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-  }
-
-  .stage-tab .tab-title {
-    font-size: 0.9rem;
-    font-weight: 700;
-    color: var(--uk-navy);
-  }
-
-  .stage-tab.active {
-    border-color: var(--uk-navy);
-    background: linear-gradient(180deg, #FFFFFF 0%, #EEF2FF 100%);
-    box-shadow: 0 4px 12px rgba(1, 33, 105, 0.12);
-  }
-
-  /* Cards */
-  .card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 20px 22px;
-    margin-bottom: 20px;
-    box-shadow: var(--shadow-sm);
-  }
-
-  .card-header {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    border-bottom: 2px solid var(--border-soft);
-    padding-bottom: 12px;
-    margin-bottom: 16px;
-  }
-
-  .card-title-group {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-
-  .step-badge {
-    background: var(--uk-navy);
-    color: #fff;
-    font-size: 0.76rem;
-    font-weight: 700;
-    padding: 4px 10px;
-    border-radius: 999px;
-    letter-spacing: 0.03em;
-  }
-
-  .step-badge.crimson {
-    background: var(--uk-red);
-  }
-
-  .card h2 {
-    margin: 0;
-    font-size: 1.18rem;
-    color: var(--uk-navy);
-  }
-
-  .instruction-box {
-    background: var(--surface-muted);
-    border-left: 4px solid var(--uk-navy);
-    padding: 11px 14px;
-    border-radius: 8px;
-    font-size: 0.91rem;
-    color: var(--ink-soft);
-    margin-bottom: 16px;
-  }
-
-  /* Two-Column Video Comparison */
-  .two-col {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-    margin-bottom: 16px;
-  }
-
-  .video-card {
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 15px;
-    background: #FAFBFD;
-  }
-
-  .video-card.uk {
-    border-top: 4px solid var(--uk-navy);
-  }
-
-  .video-card.us {
-    border-top: 4px solid var(--us-red);
-  }
-
-  .video-card-head {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 10px;
-  }
-
-  .mini-flag {
-    width: 30px;
-    height: 20px;
-    border-radius: 3px;
-    border: 1px solid rgba(0, 0, 0, 0.15);
-    flex-shrink: 0;
-  }
-
-  .video-card h3 {
-    margin: 0;
-    font-size: 0.98rem;
-    color: var(--ink);
-  }
-
-  .guiding-qs {
-    background: #fff;
-    border: 1px solid var(--border-soft);
-    border-radius: 8px;
-    padding: 9px 12px;
-    margin-bottom: 10px;
-    font-size: 0.84rem;
-    color: var(--ink-soft);
-  }
-
-  .guiding-qs ul {
-    margin: 5px 0 0;
-    padding-left: 18px;
-  }
-
-  .guiding-qs li {
-    margin-bottom: 4px;
-  }
-
-  .field-group {
-    margin-bottom: 10px;
-  }
-
-  .field-group label {
-    display: block;
-    font-size: 0.81rem;
-    font-weight: 700;
-    color: var(--uk-navy);
-    margin-bottom: 4px;
-  }
-
-  .field-group textarea {
-    width: 100%;
-    min-height: 60px;
-    resize: vertical;
-  }
-
-  /* Starters & Chips */
-  .starters-box {
-    background: var(--brass-soft);
-    border: 1px solid #E5D3A8;
-    border-radius: 10px;
-    padding: 12px 14px;
-    margin-top: 12px;
-  }
-
-  .starters-title {
-    font-size: 0.83rem;
-    font-weight: 700;
-    color: #78350F;
-    margin-bottom: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-
-  .chip-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 7px;
-  }
-
-  .starter-chip {
-    background: #fff;
-    border: 1px solid #D6BC82;
-    color: #1E293B;
-    padding: 5px 10px;
-    border-radius: 999px;
-    font-size: 0.81rem;
-    font-weight: 500;
-    text-align: left;
-  }
-
-  .starter-chip:hover {
-    background: var(--uk-navy);
-    color: #fff;
-    border-color: var(--uk-navy);
-  }
-
-  .self-check-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    margin-top: 12px;
-    background: #F1F5F9;
-    border: 1px solid var(--border);
-    padding: 7px 12px;
-    border-radius: 8px;
-    font-size: 0.84rem;
-    font-weight: 600;
-    cursor: pointer;
-  }
-
-  /* Stage 2 Connectors */
-  .connector-bar {
-    background: #F8FAFC;
-    border: 1px solid var(--border-soft);
-    border-radius: 10px;
-    padding: 11px 13px;
-    margin-top: 10px;
-  }
-
-  .connector-group-label {
-    font-size: 0.78rem;
-    font-weight: 700;
-    color: var(--muted);
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    margin-bottom: 6px;
-  }
-
-  .conn-chip {
-    background: #fff;
-    border: 1px solid var(--border);
-    color: var(--uk-navy);
-    padding: 4px 9px;
-    border-radius: 6px;
-    font-size: 0.81rem;
-  }
-
-  .conn-chip:hover {
-    background: var(--uk-navy);
-    color: #fff;
-  }
-
-  /* Stage 3 Editor Layout */
-  .editor-layout {
-    display: grid;
-    grid-template-columns: 1.55fr 1fr;
-    gap: 18px;
-  }
-
-  .word-meter-card {
-    background: var(--surface-muted);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 10px 14px;
-    margin-bottom: 10px;
-  }
-
-  .word-meter-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 0.85rem;
-    font-weight: 700;
-    margin-bottom: 6px;
-  }
-
-  .meter-track {
-    height: 9px;
-    background: #E2E8F0;
-    border-radius: 999px;
-    overflow: hidden;
-  }
-
-  .meter-fill {
-    height: 100%;
-    width: 0%;
-    background: var(--uk-navy);
-    transition: width 0.2s ease, background-color 0.2s ease;
-  }
-
-  .essay-area {
-    width: 100%;
-    min-height: 270px;
-    font-size: 1rem;
-    line-height: 1.65;
-    padding: 14px;
-    border: 1.5px solid var(--uk-navy);
-    border-radius: 10px;
-  }
-
-  .editor-tools-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    margin-top: 8px;
-  }
-
-  .coach-panel {
-    margin-top: 12px;
-    background: #F8FAFC;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 11px 14px;
-    font-size: 0.84rem;
-  }
-
-  .coach-panel h4 {
-    margin: 0 0 6px;
-    font-size: 0.86rem;
-    color: var(--uk-navy);
-  }
-
-  .coach-list {
-    margin: 0;
-    padding-left: 18px;
-    color: var(--ink-soft);
-  }
-
-  .coach-list li {
-    margin-bottom: 4px;
-  }
-
-  /* Side Drawer inside Stage 3 */
-  .side-panel {
-    background: #FAFBFD;
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 13px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-
-  .side-tabs {
-    display: flex;
-    gap: 6px;
-    border-bottom: 1px solid var(--border);
-    padding-bottom: 8px;
-  }
-
-  .side-tab-btn {
-    flex: 1;
-    padding: 6px 8px;
-    font-size: 0.8rem;
-    background: #fff;
-    border: 1px solid var(--border);
-    color: var(--ink-soft);
-  }
-
-  .side-tab-btn.active {
-    background: var(--uk-navy);
-    color: #fff;
-    border-color: var(--uk-navy);
-  }
-
-  .lex-chip-wrap {
-    display: inline-flex;
-    align-items: center;
-    background: #fff;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    overflow: hidden;
-  }
-
-  .lex-insert {
-    border: none;
-    background: transparent;
-    padding: 5px 8px;
-    font-size: 0.8rem;
-    color: var(--ink);
-    border-radius: 0;
-  }
-
-  .lex-insert:hover {
-    background: #EEF2FF;
-    color: var(--uk-navy);
-  }
-
-  .lex-info {
-    border: none;
-    border-left: 1px solid var(--border-soft);
-    background: #F8FAFC;
-    color: var(--uk-red);
-    padding: 5px 7px;
-    font-size: 0.78rem;
-    border-radius: 0;
-  }
-
-  .lex-info:hover {
-    background: var(--uk-red);
-    color: #fff;
-  }
-
-  /* Clickable Dictionary Terms */
-  .dict-term {
-    border-bottom: 1.5px dotted var(--uk-red);
-    color: var(--uk-navy);
-    font-weight: 600;
-    cursor: pointer;
-    padding: 0 1px;
-    border-radius: 3px;
-    transition: background-color 0.12s ease;
-  }
-
-  .dict-term:hover {
-    background-color: #FEE2E2;
-  }
-
-  /* Stage 4 Proofreading & Export */
-  .stage4-grid {
-    display: grid;
-    grid-template-columns: 1.15fr 1fr;
-    gap: 18px;
-  }
-
-  .draft-review-box {
-    background: #FFFDF9;
-    border: 1.5px solid var(--brass);
-    border-radius: 12px;
-    padding: 15px 16px;
-    margin-bottom: 14px;
-  }
-
-  .draft-review-header {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    margin-bottom: 10px;
-    padding-bottom: 8px;
-    border-bottom: 1px solid #E5D3A8;
-  }
-
-  .draft-preview-text {
-    font-size: 0.98rem;
-    line-height: 1.7;
-    color: var(--ink);
-    white-space: pre-wrap;
-    min-height: 110px;
-    background: #fff;
-    border: 1px solid var(--border-soft);
-    border-radius: 8px;
-    padding: 12px 14px;
-  }
-
-  .hl-keyword {
-    background: #FEF08A;
-    color: #713F12;
-    font-weight: 700;
-    padding: 1px 4px;
-    border-radius: 4px;
-  }
-
-  .spelling-box {
-    background: #F8FAFC;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 12px 14px;
-    margin-bottom: 14px;
-    font-size: 0.86rem;
-  }
-
-  .spelling-status {
-    font-weight: 700;
-    padding: 5px 9px;
-    border-radius: 6px;
-    display: inline-block;
-    margin-bottom: 6px;
-  }
-
-  .spelling-status.neutral {
-    background: #E2E8F0;
-    color: var(--ink-soft);
-  }
-
-  .spelling-status.ok {
-    background: var(--ok-bg);
-    color: var(--ok);
-    border: 1px solid #BBF7D0;
-  }
-
-  .spelling-status.warn {
-    background: var(--warn-bg);
-    color: var(--warn);
-    border: 1px solid #FDE68A;
-  }
-
-  .checklist-item {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    padding: 10px 12px;
-    border: 1px solid var(--border-soft);
-    border-radius: 9px;
-    margin-bottom: 8px;
-    background: #fff;
-    font-size: 0.87rem;
-  }
-
-  .checklist-item input[type="checkbox"] {
-    margin-top: 3px;
-    width: 16px;
-    height: 16px;
-    accent-color: var(--uk-navy);
-    flex-shrink: 0;
-  }
-
-  .proofread-pass {
-    background: #F8FAFC;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 12px 14px;
-    font-size: 0.85rem;
-    margin-top: 12px;
-  }
-
-  .proofread-pass ul {
-    margin: 6px 0 0;
-    padding-left: 18px;
-  }
-
-  .proofread-pass li {
-    margin-bottom: 6px;
-  }
-
-  .completion-banner {
-    display: none;
-    background: var(--ok-bg);
-    border: 1.5px solid #86EFAC;
-    color: #14532D;
-    border-radius: 10px;
-    padding: 12px 14px;
-    margin-bottom: 14px;
-    font-size: 0.88rem;
-  }
-
-  .completion-banner.visible {
-    display: block;
-  }
-
-  .export-panel {
-    background: linear-gradient(180deg, #F8FAFC 0%, #EEF2FF 100%);
-    border: 1.5px solid var(--uk-navy);
-    border-radius: 12px;
-    padding: 15px;
-    margin-top: 14px;
-  }
-
-  .export-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 9px;
-    margin: 10px 0;
-  }
-
-  .fallback-copy-box {
-    display: none;
-    margin-top: 10px;
-  }
-
-  .fallback-copy-box.visible {
-    display: block;
-  }
-
-  .fallback-copy-box textarea {
-    width: 100%;
-    min-height: 130px;
-    font-size: 0.82rem;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  }
-
-  /* Floating Dictionary Popover */
-  .dict-popover {
-    position: fixed;
-    z-index: 9999;
-    width: 330px;
-    max-width: calc(100vw - 24px);
-    background: #FFFFFF;
-    border: 2px solid var(--uk-navy);
-    border-top: 5px solid var(--uk-red);
-    border-radius: 12px;
-    box-shadow: var(--shadow-lg);
-    padding: 14px 16px;
-    display: none;
-  }
-
-  .dict-popover.open {
-    display: block;
-  }
-
-  .dict-pop-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 8px;
-    margin-bottom: 6px;
-  }
-
-  .dict-pop-word {
-    font-size: 1.05rem;
-    font-weight: 800;
-    color: var(--uk-navy);
-  }
-
-  .dict-pop-ipa {
-    font-size: 0.82rem;
-    color: var(--uk-red);
-    font-family: "Lucida Sans Unicode", "DejaVu Sans", sans-serif;
-  }
-
-  .dict-pop-pos {
-    display: inline-block;
-    font-size: 0.72rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    background: #EEF2FF;
-    color: var(--uk-navy);
-    padding: 2px 7px;
-    border-radius: 5px;
-    margin-bottom: 7px;
-  }
-
-  .dict-pop-def {
-    font-size: 0.88rem;
-    color: var(--ink);
-    margin: 0 0 8px;
-  }
-
-  .dict-pop-ex {
-    font-size: 0.82rem;
-    color: var(--ink-soft);
-    background: #F8FAFC;
-    border-left: 3px solid var(--brass);
-    padding: 6px 9px;
-    border-radius: 5px;
-    margin-bottom: 10px;
-    font-style: italic;
-  }
-
-  /* Full Dictionary Modal Drawer */
-  .dict-drawer-backdrop {
-    position: fixed;
-    inset: 0;
-    background: rgba(15, 23, 42, 0.45);
-    z-index: 9500;
-    display: none;
-    justify-content: flex-end;
-  }
-
-  .dict-drawer-backdrop.open {
-    display: flex;
-  }
-
-  .dict-drawer {
-    width: 440px;
-    max-width: 100vw;
-    height: 100%;
-    background: #fff;
-    border-left: 4px solid var(--uk-navy);
-    display: flex;
-    flex-direction: column;
-    box-shadow: var(--shadow-lg);
-  }
-
-  .dict-drawer-header {
-    background: var(--uk-navy);
-    color: #fff;
-    padding: 16px 18px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-
-  .dict-drawer-controls {
-    padding: 12px 16px;
-    border-bottom: 1px solid var(--border);
-    background: #F8FAFC;
-  }
-
-  .dict-drawer-controls input {
-    width: 100%;
-    margin-bottom: 8px;
-  }
-
-  .cat-pills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 5px;
-  }
-
-  .cat-pill {
-    font-size: 0.74rem;
-    padding: 3px 8px;
-    border-radius: 999px;
-    background: #fff;
-    border: 1px solid var(--border);
-    color: var(--ink-soft);
-  }
-
-  .cat-pill.active {
-    background: var(--uk-red);
-    color: #fff;
-    border-color: var(--uk-red);
-  }
-
-  .dict-drawer-list {
-    flex: 1;
-    overflow-y: auto;
-    padding: 14px 16px;
-  }
-
-  .dict-entry-card {
-    border: 1px solid var(--border-soft);
-    border-radius: 10px;
-    padding: 11px 13px;
-    margin-bottom: 10px;
-    background: #FAFBFD;
-  }
-
-  /* Toast */
-  .toast {
-    position: fixed;
-    bottom: 20px;
-    right: 20px;
-    z-index: 9999;
-    background: var(--uk-navy);
-    color: #fff;
-    border: 1px solid var(--brass);
-    padding: 10px 16px;
-    border-radius: 10px;
-    font-size: 0.87rem;
-    font-weight: 600;
-    box-shadow: var(--shadow-md);
-    opacity: 0;
-    transform: translateY(10px);
-    pointer-events: none;
-    transition: opacity 0.2s ease, transform 0.2s ease;
-  }
-
-  .toast.show {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  @media (max-width: 860px) {
-    .hero-grid {
-      grid-template-columns: 1fr;
-    }
-    .flag-emblem {
-      display: none;
-    }
-    .stage-nav, .two-col, .editor-layout, .stage4-grid {
-      grid-template-columns: 1fr;
-    }
-  }
+/* VOICE: atelier d'écriture guidé, 50 minutes, en autonomie et en silence
+   IDEA: une copie annotée au surligneur, à parcourir étape par étape
+   PICTURE: les deux paragraphes côte à côte, puis les exercices, une étape à la fois
+   COLOUR and TYPE: bleu nuit + corail ; Source Serif pour les textes, Inter pour l'interface
+   LAYOUT: barre du haut avec chrono et étapes verrouillées, cadre de consignes, contenu, bouton Étape suivante */
+:root{color-scheme:light dark;
+--bg:light-dark(#eef2f8,#0d1626);--card:light-dark(#ffffff,#16233a);--ink:light-dark(#13213c,#e6ecf5);--soft:light-dark(#5a6a85,#9fb0c9);--line:light-dark(#d8e0ec,#2a3a56);
+--navy:#13213c;--navy2:#1f3a63;--coral:#e4572e;--coral-lt:light-dark(#fde9e2,#3a2119);
+--verb:#2563eb;--verb-lt:light-dark(#e6eefd,#1b2c52);--lex:#0f8a5f;--lex-lt:light-dark(#e2f5ec,#143628);
+--nu:#7c3aed;--nu-lt:light-dark(#f0e9fd,#2a1d4a);--link:#b26a00;--link-lt:light-dark(#fff1d6,#3a2a0e);
+--syn:#0e7490;--syn-lt:light-dark(#dff3f7,#0f2f38);--ex:#c2410c;--ex-lt:light-dark(#ffe9dc,#3b2010);
+--ok:#0f8a5f;--bad:#c62828;--warn:#d97706}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+header{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:16px max(4vw,16px) 0;position:sticky;top:0;z-index:10}
+.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+header h1{margin:0;font-size:clamp(20px,2.6vw,28px);line-height:1.1;font-weight:800}
+.clocks{display:flex;gap:10px;flex-wrap:wrap}
+.clock{background:rgba(255,255,255,.1);border-radius:12px;padding:6px 14px;text-align:center}
+.clock small{display:block;font:600 11px Inter;color:#c9d6ea}
+.clock b{font:800 22px Inter;font-variant-numeric:tabular-nums}
+.clock.late b{color:#ffb38a}.clock.danger{background:var(--coral)}
+nav{display:flex;gap:4px;overflow-x:auto;margin-top:12px}
+nav span{flex:none;background:rgba(255,255,255,.07);color:#8ea3c3;font:600 14px Inter;padding:10px 14px;border-radius:10px 10px 0 0}
+nav span.done{color:#9fe0c4}nav span.done::before{content:"✓ "}
+nav span.on{background:var(--bg);color:var(--ink)}
+nav span.lock::before{content:"🔒 ";font-size:11px}
+main{max-width:1240px;margin:0 auto;padding:clamp(18px,3vw,32px) max(4vw,16px) 40px}
+.screen{display:none;animation:in .35s ease}.screen.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.screen{animation:none}}
+h2{font-size:clamp(22px,2.6vw,30px);line-height:1.15;margin:0 0 6px}
+.lead{color:var(--soft);margin:0 0 18px;max-width:75ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,2.4vw,26px);box-shadow:0 2px 10px rgba(19,33,60,.06)}
+/* cadre de consignes */
+.brief{background:var(--card);border:2px solid var(--navy2);border-radius:16px;padding:16px 20px;margin-bottom:20px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 20px}
+.brief h3{margin:0;font-size:18px}
+.brief .t{font:700 14px Inter;color:#fff;background:var(--navy2);border-radius:20px;padding:4px 12px;align-self:start}
+.brief ol{margin:6px 0 0;padding-left:22px;grid-column:1/-1}
+.brief li{margin:4px 0}
+.todo{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.todo span{font:600 13px Inter;padding:5px 12px;border-radius:20px;background:light-dark(#eef2f8,#1b2840);color:var(--soft)}
+.todo span.ok{background:var(--lex-lt);color:var(--lex)}.todo span.ok::before{content:"✓ "}
+@media(max-width:600px){.brief{grid-template-columns:minmax(0,1fr)}}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:18px}
+@media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.tag{display:inline-block;font:700 12px Inter;padding:3px 10px;border-radius:20px;margin-bottom:10px}
+.tag.b2{background:#e3e8f0;color:#41506a}.tag.c1{background:var(--coral);color:#fff}
+.para{font-family:'Source Serif 4',Georgia,serif;font-size:18px;line-height:1.95;margin:0}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.chip{border:2px solid transparent;font:600 14px Inter;padding:8px 14px;border-radius:30px;cursor:pointer;min-height:40px}
+.chip.on{border-color:currentColor}
+.chip[data-c=verb]{background:var(--verb-lt);color:var(--verb)}.chip[data-c=lex]{background:var(--lex-lt);color:var(--lex)}
+.chip[data-c=nu]{background:var(--nu-lt);color:var(--nu)}.chip[data-c=link]{background:var(--link-lt);color:var(--link)}
+.chip[data-c=syn]{background:var(--syn-lt);color:var(--syn)}.chip[data-c=ex]{background:var(--ex-lt);color:var(--ex)}
+.chip[data-c=all]{background:var(--card);color:var(--ink);border-color:var(--line)}
+.hl{font-weight:600;padding:2px 4px;border-radius:4px;cursor:pointer;transition:opacity .2s,filter .15s;border-bottom:2px solid}
+.hl:hover{filter:brightness(.92)}
+.hl.verb{background:var(--verb-lt);color:var(--verb)}.hl.lex{background:var(--lex-lt);color:var(--lex)}
+.hl.nu{background:var(--nu-lt);color:var(--nu)}.hl.link{background:var(--link-lt);color:var(--link)}
+.hl.syn{background:var(--syn-lt);color:var(--syn)}.hl.ex{background:var(--ex-lt);color:var(--ex)}
+.hl.seen::after{content:"✓";font-size:11px;vertical-align:super;margin-left:2px}
+.hl.sel{outline:2px solid var(--coral);outline-offset:1px}
+.focus .hl:not(.match){opacity:.28;filter:grayscale(1)}
+.b2w{border-bottom:2px dashed #8a97ad;padding:0 2px;transition:background .2s}
+.b2w.lit{background:var(--coral-lt);border-color:var(--coral);border-radius:3px}
+.br{font:700 10px Inter;vertical-align:super;color:var(--soft);margin-left:2px}
+#panel{margin-top:18px;border-left:5px solid var(--coral);background:var(--card);border-radius:0 14px 14px 0;padding:16px 20px;border:1px solid var(--line);border-left-width:5px;border-left-color:var(--coral);min-height:108px}
+#panel .pc{font:700 12px Inter;padding:3px 10px;border-radius:20px;display:inline-block;margin-bottom:8px;color:#fff}
+#panel .pair{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-family:'Source Serif 4',serif;font-size:18px;margin-bottom:6px}
+#panel .from{color:var(--soft);text-decoration:line-through}
+#panel .to{font-weight:600}#panel .why{margin:0}
+.hint{color:var(--soft);font-style:italic;margin:0}
+.arrow{color:var(--coral);font-weight:800}
+.ipa{margin-top:8px!important;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline}.ipa b{font:700 12px Inter;background:var(--navy2);color:#fff;padding:2px 9px;border-radius:20px}.ipa span{font-family:'Noto Sans',Inter,sans-serif;font-size:1.05em;color:var(--navy2)}.ipa i{color:var(--soft);font-size:.92em}
+/* straight to the point */
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
+.rule h3{margin:0 0 10px;font-size:18px;display:flex;gap:10px;align-items:baseline}
+.rule h3 b{background:var(--coral);color:#fff;border-radius:8px;padding:1px 9px;font-size:15px;flex:none}
+.ba{display:grid;gap:8px}
+.before,.after{font-family:'Source Serif 4',serif;font-size:16.5px;padding:10px 14px;border-radius:10px;line-height:1.55}
+.before{background:light-dark(#f3f5f9,#1b2840);color:var(--soft)}
+.before::before{content:"Avant · " attr(data-n) " mots";display:block;font:700 12px Inter;color:#8a97ad;margin-bottom:2px}
+.after{background:var(--lex-lt);color:var(--ink)}
+.after::before{content:"Après · " attr(data-n) " mots";display:block;font:700 12px Inter;color:var(--lex);margin-bottom:2px}
+.hide{display:none}
+.sub{font-size:20px;margin:28px 0 6px}
+.ex-item{border-top:1px solid var(--line);padding:16px 0}.ex-item:first-child{border-top:0}
+.ex-src{font-family:'Source Serif 4',serif;font-size:17px;margin:0 0 8px}
+.ex-src em{color:var(--soft);font-style:normal;font-family:Inter;font-size:13px;font-weight:600;margin-left:6px}
+textarea,input[type=text]{width:100%;font:16px/1.5 'Source Serif 4',serif;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+textarea{resize:vertical;min-height:62px}
+textarea:disabled{opacity:.75}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.btn{border:0;background:var(--navy2);color:#fff;font:600 15px Inter;padding:12px 20px;border-radius:10px;cursor:pointer;min-height:46px}
+.btn.alt{background:var(--coral)}.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn:focus-visible,textarea:focus-visible,input:focus-visible,.chip:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.count{font:700 13px Inter;padding:6px 12px;border-radius:20px;background:light-dark(#eef2f8,#1b2840)}
+.count.win{background:var(--lex-lt);color:var(--lex)}
+/* lexique */
+.lexgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px;margin-bottom:22px}
+.lexcol h3{margin:0 0 10px;font-size:16px}
+.lexcol ul{list-style:none;margin:0;padding:0}
+.lexcol li{display:flex;flex-wrap:wrap;gap:6px;align-items:baseline;padding:6px 0;border-bottom:1px dashed var(--line);font-family:'Source Serif 4',serif;font-size:16.5px}
+.lexcol li:last-child{border:0}.lexcol .o{color:var(--soft)}.lexcol .n{font-weight:600}
+.match{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.match button{width:100%;text-align:left;border:2px solid var(--line);background:var(--card);color:var(--ink);font:500 16px 'Source Serif 4',serif;padding:11px 14px;border-radius:10px;cursor:pointer;min-height:48px;margin-bottom:8px}
+.match button.pick{border-color:var(--coral);background:var(--coral-lt)}
+.match button.done{border-color:var(--ok);background:var(--lex-lt);color:var(--lex);cursor:default}
+.match button.no{animation:shake .35s;border-color:var(--bad)}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.gap{font-family:'Source Serif 4',serif;font-size:17.5px;margin:0;padding:10px 0;border-bottom:1px dashed var(--line);line-height:2.1}
+.gap input{font:600 16px 'Source Serif 4',serif;border:0;border-bottom:2px solid var(--navy2);background:var(--verb-lt);color:var(--ink);padding:3px 6px;border-radius:4px 4px 0 0;width:9.5em}
+.gap input.ok{border-color:var(--ok);background:var(--lex-lt)}.gap input.ko{border-color:var(--bad);background:#fdecec;color:#7a1a1a}
+.score{font:800 20px Inter;color:var(--coral)}
+/* phrases */
+.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
+.qc{text-align:left;font:inherit;color:inherit;cursor:pointer;border:2px solid var(--line)}
+.qc.pick{border-color:var(--coral);background:var(--coral-lt)}
+.qc.pick::after{content:"★ Je la réutiliserai";display:block;font:700 12px Inter;color:var(--coral);margin-top:8px}
+.qc p{font-family:'Source Serif 4',serif;font-size:17px;margin:0 0 8px}
+.qc .why{font-size:13.5px;color:var(--soft)}.qc .why b{color:var(--ink)}
+.lipa{flex-basis:100%;font-family:'Noto Sans',Inter,sans-serif;font-size:14px;color:var(--navy2);padding-left:2px}
+.ready{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-bottom:22px;border:2px dashed var(--coral)}
+.ready p{margin:0;flex:1 1 300px}
+.aid{display:none;font:14.5px/1.5 Inter;margin:0 0 6px;padding:8px 12px;border-radius:10px;background:var(--link-lt);border-left:4px solid var(--link)}
+.aid.on{display:block}.aid b{color:var(--link)}.aid code{font:700 16px 'Noto Sans',monospace;letter-spacing:.12em}
+.fb{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin:0 0 18px}
+.fb .card h3{margin:0 0 8px;font-size:18px}
+.fb ul{margin:0;padding-left:20px}.fb li{margin:6px 0}
+.fb .plus{border-top:5px solid var(--ok)}.fb .plus h3{color:var(--ok)}
+.fb .moins{border-top:5px solid var(--warn)}.fb .moins h3{color:var(--warn)}
+.fb .go{border-top:5px solid var(--navy2)}.fb .go h3{color:var(--navy2)}
+/* bas de page */
+.foot{display:flex;justify-content:flex-end;align-items:center;gap:14px;margin-top:26px;flex-wrap:wrap}
+.foot .need{color:var(--soft);font-size:14px}
+/* fin et bilan */
+.stop{text-align:center;max-width:720px;margin:4vh auto}
+.stop .big{font:800 clamp(30px,4vw,46px)/1.1 Inter;margin:0 0 12px}
+.stop p{font-size:18px;color:var(--soft)}
+.hold{position:relative;overflow:hidden;margin-top:30px;border:2px dashed var(--coral);background:var(--coral-lt);color:var(--coral);font:700 16px Inter;padding:16px 26px;border-radius:14px;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:none}
+.hold i{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(228,87,46,.25)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;margin:14px 0 20px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kpi small{display:block;font:600 12.5px Inter;color:var(--soft)}
+.kpi b{font:800 26px Inter}
+.kpi.good b{color:var(--ok)}.kpi.mid b{color:var(--warn)}.kpi.bad b{color:var(--bad)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:700 13px Inter;color:var(--soft)}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pill{font:700 12px Inter;padding:3px 9px;border-radius:20px;white-space:nowrap}
+.pill.ok{background:var(--lex-lt);color:var(--lex)}.pill.ko{background:#fdecec;color:var(--bad)}.pill.mid{background:#fff1d6;color:#8a5200}
+.rwtxt{font-family:'Source Serif 4',serif}
+/* alerte sortie de page */
+#away{position:fixed;inset:0;background:rgba(13,22,38,.82);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
+#away.on{display:flex}
+#away .card{max-width:520px;text-align:center}
+#away h3{margin:0 0 8px;font-size:24px;color:var(--coral)}
+@media(max-width:600px){.para{font-size:17px;line-height:1.85}.match{grid-template-columns:minmax(0,1fr)}.gap input{width:8em}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:600;color:var(--soft)}}
 </style>
 </head>
 <body>
-
-<div class="transatlantic-ribbon"></div>
-
-<!-- Sticky Top Bar -->
-<header class="topbar">
-  <div class="topbar-inner">
-    <div class="brand-pill">
-      <span class="brand-badge">Terminale AMC · C1</span>
-      <span>Transatlantic Imperialism Workshop</span>
-    </div>
-
-    <div class="timer-cluster" aria-label="Workshop countdown timer">
-      <span class="timer-display" id="timerDisplay">45:00</span>
-      <span class="stage-pill" id="timerStageLabel">Stage 1 · 0–8 min</span>
-      <button type="button" class="btn-primary btn-sm" id="timerToggleBtn">Start</button>
-      <button type="button" class="btn-secondary btn-sm" id="timerResetBtn">Reset</button>
-    </div>
-
-    <div class="topbar-actions">
-      <div class="exit-badge" id="tabExitBadge" title="Counts how many times you leave this browser tab during the workshop">
-        <span>Tab exits:</span>
-        <strong id="tabExitCount">0</strong>
-      </div>
-      <button type="button" class="btn-secondary btn-sm" id="openDictDrawerBtn">UK Dictionary</button>
-      <button type="button" class="btn-ghost btn-sm" id="clearAllBtn">Clear work</button>
+<header>
+  <div class="top">
+    <h1>From B2 to C1 · Imperialism</h1>
+    <div class="clocks">
+      <div class="clock" id="ck-step"><small>Étape en cours</small><b id="t-step">--:--</b></div>
+      <div class="clock" id="ck-all"><small>Temps restant</small><b id="t-all">50:00</b></div>
     </div>
   </div>
+  <nav id="nav"></nav>
 </header>
 
-<main class="container">
+<main id="main">
 
-  <!-- Hero Section -->
-  <section class="hero">
-    <div class="hero-grid">
-      <!-- UK Union Flag SVG -->
-      <svg class="flag-emblem" viewBox="0 0 60 30" aria-label="United Kingdom flag">
-        <rect width="60" height="30" fill="#012169"/>
-        <path d="M0,0 L60,30 M60,0 L0,30" stroke="#FFFFFF" stroke-width="6"/>
-        <path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="3"/>
-        <path d="M30,0 v30 M0,15 h60" stroke="#FFFFFF" stroke-width="10"/>
-        <path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/>
-      </svg>
+<!-- 0 · ACCUEIL -->
+<section class="screen" id="s0">
+  <h2>Atelier : passer du B2 au C1</h2>
+  <p class="lead">Tu vas travailler seul et en silence pendant 50 minutes maximum. L'atelier compte 5 étapes, à faire dans l'ordre.</p>
+  <div class="brief">
+    <h3>Les règles de l'atelier</h3><span class="t">50 min</span>
+    <ol>
+      <li><b>Une étape à la fois.</b> L'étape suivante s'ouvre seulement quand le travail demandé est fait. On ne peut pas revenir en arrière.</li>
+      <li><b>Suis le temps indiqué</b> pour chaque étape. À 50 minutes, l'atelier se ferme automatiquement.</li>
+      <li><b>Ne quitte pas cette page</b> (autre onglet, autre application). Chaque sortie est enregistrée dans le bilan du professeur.</li>
+      <li><b>Garde ton cahier ouvert</b> : tu y noteras les expressions à retenir.</li>
+      <li>À la fin, <b>appelle ton professeur</b> : c'est lui qui ouvre le bilan.</li>
+    </ol>
+  </div>
+  <div class="card" style="max-width:560px">
+    <label for="name" style="font-weight:700;display:block;margin-bottom:6px">Ton prénom</label>
+    <input type="text" id="name" autocomplete="off" placeholder="Prénom">
+    <div class="row" style="margin-top:14px"><button class="btn alt" id="start" disabled>Commencer l'atelier</button></div>
+  </div>
+</section>
 
-      <div>
-        <h1>Comparative Analytical Paragraph &amp; Contemporary Echo</h1>
-        <p class="hero-sub">Individual 45-minute writing workshop based on the two videos on British and American imperialism (aiming for C1 level).</p>
-      </div>
+<!-- 1 · MODÈLES -->
+<section class="screen" id="s1">
+  <div class="brief" id="b1"></div>
+  <div class="legend" id="legend">
+    <button class="chip on" data-c="all">Tout afficher</button>
+    <button class="chip" data-c="verb">Verbes précis</button>
+    <button class="chip" data-c="lex">Noms et adjectifs</button>
+    <button class="chip" data-c="nu">Nuance</button>
+    <button class="chip" data-c="link">Connecteurs</button>
+    <button class="chip" data-c="syn">Syntaxe</button>
+    <button class="chip" data-c="ex">Exemples intégrés</button>
+  </div>
+  <div class="grid2">
+    <div class="card"><span class="tag b2">Modèle B2</span><p class="para" id="b2p"></p></div>
+    <div class="card" id="c1card"><span class="tag c1">Modèle C1</span><p class="para" id="c1"></p></div>
+  </div>
+  <div id="panel"><p class="hint">Clique sur un passage surligné du modèle C1 pour voir comment il améliore le B2.</p></div>
+</section>
 
-      <!-- US Stars & Stripes SVG -->
-      <svg class="flag-emblem" viewBox="0 0 60 32" aria-label="United States flag">
-        <rect width="60" height="32" fill="#B31942"/>
-        <rect y="2.46" width="60" height="2.46" fill="#FFFFFF"/>
-        <rect y="7.38" width="60" height="2.46" fill="#FFFFFF"/>
-        <rect y="12.3" width="60" height="2.46" fill="#FFFFFF"/>
-        <rect y="17.22" width="60" height="2.46" fill="#FFFFFF"/>
-        <rect y="22.14" width="60" height="2.46" fill="#FFFFFF"/>
-        <rect y="27.06" width="60" height="2.46" fill="#FFFFFF"/>
-        <rect width="26" height="17.22" fill="#0A3161"/>
-        <g fill="#FFFFFF">
-          <circle cx="4.5" cy="3.5" r="1"/><circle cx="10" cy="3.5" r="1"/><circle cx="15.5" cy="3.5" r="1"/><circle cx="21" cy="3.5" r="1"/>
-          <circle cx="7.2" cy="6.8" r="1"/><circle cx="12.8" cy="6.8" r="1"/><circle cx="18.3" cy="6.8" r="1"/>
-          <circle cx="4.5" cy="10.1" r="1"/><circle cx="10" cy="10.1" r="1"/><circle cx="15.5" cy="10.1" r="1"/><circle cx="21" cy="10.1" r="1"/>
-          <circle cx="7.2" cy="13.4" r="1"/><circle cx="12.8" cy="13.4" r="1"/><circle cx="18.3" cy="13.4" r="1"/>
-        </g>
-      </svg>
-    </div>
+<!-- 2 · STRAIGHT TO THE POINT -->
+<section class="screen" id="s2">
+  <div class="brief" id="b2"></div>
+  <h3 class="sub" style="margin-top:0">A · Six règles, six exemples tirés de vos copies</h3>
+  <p class="lead">Lis la phrase « Avant », cherche dans ta tête comment l'alléger, puis découvre la version « Après ».</p>
+  <div class="rules" id="rules"></div>
+  <h3 class="sub">B · À toi : réécris en allant droit au but</h3>
+  <p class="lead">Écris d'abord ta version. La proposition ne s'ouvre qu'ensuite, et ta version ne peut plus être modifiée.</p>
+  <div class="card" id="rewrite"></div>
+</section>
 
-    <div class="hero-notices">
-      <div class="ai-notice">
-        <strong>Academic Integrity &amp; Progress Notice:</strong> Using generative AI here makes no sense if you genuinely want to improve your analytical English for the Baccalauréat. All methodological scaffolds, structural prompts, and a built-in British English dictionary are already integrated into this page—rely on your own notes and thinking.
-      </div>
-      <details class="scaffold-details">
-        <summary>How this guided workshop supports you without writing for you</summary>
-        <p>Each stage gives you analytical questions, structural prompts, link words, a C1 British English click-to-define glossary, and self-audit checks so you stay in control of your reasoning and phrasing from start to finish.</p>
-      </details>
-    </div>
-  </section>
+<!-- 3 · LEXIQUE -->
+<section class="screen" id="s3">
+  <div class="brief" id="b3"></div>
+  <div id="lexzone">
+    <div class="lexgrid" id="lexgrid"></div>
+    <div class="card ready"><p><b>Tu as bien lu et répété les mots ?</b> Quand tu cliques, les listes disparaissent définitivement et l'exercice commence.</p><button class="btn alt" id="ready">Je suis prêt : cacher les listes</button></div>
+  </div>
+  <div class="card hide" id="matchcard">
+    <h2 style="font-size:22px">Associer : retrouve l'équivalent C1</h2>
+    <p class="lead" style="margin-bottom:12px">Clique sur un mot B2, puis sur son équivalent C1. Chaque erreur est comptée.</p>
+    <div class="row" style="margin:0 0 12px"><span class="count" id="mcount">0 / 8</span></div>
+    <div class="match"><div id="mleft"></div><div id="mright"></div></div>
+  </div>
+</section>
 
-  <!-- Student Details -->
-  <section class="meta-bar">
-    <div class="meta-inputs">
-      <label>Full name:
-        <input type="text" id="studentName" placeholder="e.g. Camille Laurent" />
-      </label>
-      <label>Class / Group:
-        <input type="text" id="studentClass" placeholder="e.g. Tle AMC 2" style="width: 130px;" />
-      </label>
-    </div>
-    <span style="font-size: 0.81rem; color: var(--muted);">Auto-saved locally in your browser · Click any <span class="dict-term" data-dict-term="hegemony">underlined word</span> for its UK definition.</span>
-  </section>
+<!-- 4 · DÉFI -->
+<section class="screen" id="s4">
+  <div class="brief" id="b4"></div>
+  <div class="card">
+    <div id="gaps"></div>
+    <div class="row" style="margin-top:16px"><button class="btn alt" id="check">Vérifier</button><span class="score" id="score"></span></div>
+  </div>
+</section>
 
-  <!-- 4-Stage Navigation -->
-  <nav class="stage-nav" aria-label="Workshop stages">
-    <button type="button" class="stage-tab active" data-stage-btn="1">
-      <span class="time-tag">0–8 min · Stage 1</span>
-      <span class="tab-title">1. Sort Notes &amp; Angle</span>
-    </button>
-    <button type="button" class="stage-tab" data-stage-btn="2">
-      <span class="time-tag">8–15 min · Stage 2</span>
-      <span class="tab-title">2. Quick Outline</span>
-    </button>
-    <button type="button" class="stage-tab" data-stage-btn="3">
-      <span class="time-tag">15–35 min · Stage 3</span>
-      <span class="tab-title">3. C1 Paragraph</span>
-    </button>
-    <button type="button" class="stage-tab" data-stage-btn="4">
-      <span class="time-tag">35–45 min · Stage 4</span>
-      <span class="tab-title">4. Proofread &amp; PDF</span>
-    </button>
-  </nav>
+<!-- 5 · PHRASES -->
+<section class="screen" id="s5">
+  <div class="brief" id="b5"></div>
+  <div class="quotes" id="quotes"></div>
+  <div class="card" style="margin-top:20px">
+    <label for="own" style="font-weight:700;display:block;margin-bottom:6px">Ta phrase C1 sur l'impérialisme britannique ou américain (au moins 12 mots)</label>
+    <textarea id="own" placeholder="Although…"></textarea>
+    <div class="row"><span class="count" id="ownc">0 mot</span></div>
+  </div>
+</section>
 
-  <!-- STAGE 1 -->
-  <section class="card stage-panel" id="stage1">
-    <div class="card-header">
-      <div class="card-title-group">
-        <span class="step-badge">0–8 min</span>
-        <h2>Stage 1 · Sorting Your Video Notes &amp; Defining a Comparative Angle</h2>
-      </div>
-      <button type="button" class="btn-primary btn-sm" data-goto-stage="2">Next: Stage 2 →</button>
-    </div>
+<!-- 6 · FIN -->
+<section class="screen" id="s6">
+  <div class="stop">
+    <p class="big" id="endTitle">Bravo, tu as terminé !</p>
+    <p id="endMsg">Lève la main et attends ton professeur. Ne clique pas sur le bouton ci-dessous : il est réservé au professeur.</p>
+    <button class="hold" id="hold"><i></i>Professeur : maintenir appuyé 2 secondes</button>
+  </div>
+</section>
 
-    <div class="instruction-box">
-      Review your listening comprehension notes from both videos. Isolate <strong>three key ideas per power</strong> (drivers, tools of control, and turning points or <span class="dict-term" data-dict-term="legacy">legacy</span>), then formulate a single comparative <span class="dict-term" data-dict-term="thesis">thesis</span> sentence linking both empires.
-    </div>
+<!-- 7 · BILAN PROF -->
+<section class="screen" id="s7">
+  <h2 id="bTitle">Bilan</h2>
+  <p class="lead" id="bSub"></p>
+  <h3 style="font-size:20px;margin:6px 0 10px">Ton retour personnalisé</h3>
+  <div class="fb" id="fb"></div>
+  <h3 style="font-size:20px;margin:6px 0 0">Détail pour le professeur</h3>
+  <div class="kpis" id="kpis"></div>
+  <div class="card" style="margin-bottom:16px"><h3 style="margin:0 0 8px">Étapes</h3><div class="scroll"><table class="stack" id="tSteps"></table></div></div>
+  <div class="card" style="margin-bottom:16px"><h3 style="margin:0 0 8px">Réécritures (version de l'élève avant la proposition)</h3><table class="stack" id="tRw"></table></div>
+  <div class="card" style="margin-bottom:16px"><h3 style="margin:0 0 8px">Phrases choisies et phrase personnelle</h3><div id="bOwn"></div></div>
+  <div class="row">
+    <button class="btn" id="copy">Copier le bilan</button>
+    <span id="copyMsg" class="hint"></span>
+  </div>
+</section>
 
-    <div class="two-col">
-      <!-- Video 1: British Empire -->
-      <div class="video-card uk">
-        <div class="video-card-head">
-          <svg class="mini-flag" viewBox="0 0 60 30" aria-hidden="true">
-            <rect width="60" height="30" fill="#012169"/>
-            <path d="M0,0 L60,30 M60,0 L0,30" stroke="#FFFFFF" stroke-width="6"/>
-            <path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="3"/>
-            <path d="M30,0 v30 M0,15 h60" stroke="#FFFFFF" stroke-width="10"/>
-            <path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/>
-          </svg>
-          <h3>Video 1 · The British Empire (Rise, Rule &amp; Fall)</h3>
-        </div>
-
-        <div class="guiding-qs">
-          <strong>Guiding prompts from your notes:</strong>
-          <ul>
-            <li>Which commercial networks, chartered companies, or <span class="dict-term" data-dict-term="mercantilism">mercantilist</span> goals fuelled early British expansion?</li>
-            <li>How did Britain combine <span class="dict-term" data-dict-term="naval dominance">naval dominance</span>, <span class="dict-term" data-dict-term="indirect rule">indirect rule</span>, and the <span class="dict-term" data-dict-term="civilising mission">civilising mission</span>?</li>
-            <li>What triggered <span class="dict-term" data-dict-term="imperial overstretch">imperial overstretch</span> and post-war <span class="dict-term" data-dict-term="decolonisation">decolonisation</span>?</li>
-          </ul>
-        </div>
-
-        <div class="field-group">
-          <label for="ukDrivers">1. Key drivers &amp; motivations</label>
-          <textarea id="ukDrivers" placeholder="e.g. Trade monopolies, raw materials, global naval routes..."></textarea>
-        </div>
-        <div class="field-group">
-          <label for="ukTools">2. Tools of imperial control</label>
-          <textarea id="ukTools" placeholder="e.g. Royal Navy supremacy, settler colonies vs. indirect rule..."></textarea>
-        </div>
-        <div class="field-group">
-          <label for="ukLimits">3. Decline, limits &amp; contemporary legacy</label>
-          <textarea id="ukLimits" placeholder="e.g. World War exhaustion, independence movements, Commonwealth..."></textarea>
-        </div>
-      </div>
-
-      <!-- Video 2: American Imperialism -->
-      <div class="video-card us">
-        <div class="video-card-head">
-          <svg class="mini-flag" viewBox="0 0 60 32" aria-hidden="true">
-            <rect width="60" height="32" fill="#B31942"/>
-            <rect y="4.5" width="60" height="4" fill="#FFFFFF"/>
-            <rect y="13" width="60" height="4" fill="#FFFFFF"/>
-            <rect y="21.5" width="60" height="4" fill="#FFFFFF"/>
-            <rect width="26" height="17" fill="#0A3161"/>
-          </svg>
-          <h3>Video 2 · Goals of American Imperialism (1890s–1910s)</h3>
-        </div>
-
-        <div class="guiding-qs">
-          <strong>Guiding prompts from your notes:</strong>
-          <ul>
-            <li>Why did closing the Western frontier push the US beyond <span class="dict-term" data-dict-term="isolationism">isolationism</span>?</li>
-            <li>How did Admiral Mahan's naval plan, <span class="dict-term" data-dict-term="surplus">surplus</span> industrial goods, and <span class="dict-term" data-dict-term="Manifest Destiny">Manifest Destiny</span> interact?</li>
-            <li>How did <span class="dict-term" data-dict-term="Social Darwinism">Social Darwinism</span> justify overseas <span class="dict-term" data-dict-term="annexation">annexation</span>?</li>
-          </ul>
-        </div>
-
-        <div class="field-group">
-          <label for="usDrivers">1. Key drivers &amp; motivations</label>
-          <textarea id="usDrivers" placeholder="e.g. Closing of the frontier, industrial surplus, new export markets..."></textarea>
-        </div>
-        <div class="field-group">
-          <label for="usTools">2. Tools of imperial control</label>
-          <textarea id="usTools" placeholder="e.g. Great White Fleet, strategic bases (Hawaii, Panama Canal)..."></textarea>
-        </div>
-        <div class="field-group">
-          <label for="usLimits">3. Turning point &amp; contemporary legacy</label>
-          <textarea id="usLimits" placeholder="e.g. End of isolationism, rise as a global superpower..."></textarea>
-        </div>
-      </div>
-    </div>
-
-    <div class="field-group">
-      <label for="comparativeAngle">Your Comparative Angle / Thesis Sentence (1 clear sentence linking both videos)</label>
-      <textarea id="comparativeAngle" style="min-height: 68px;" placeholder="Formulate a single sentence comparing how Britain and the United States justified and exercised imperial power..."></textarea>
-    </div>
-
-    <div class="starters-box">
-      <div class="starters-title">
-        <span>Need a starting prompt? Click a sentence starter to insert it into your comparative angle:</span>
-      </div>
-      <div class="chip-row">
-        <button type="button" class="starter-chip" data-insert-target="comparativeAngle" data-insert-text="While the British Empire relied on centuries of formal territorial rule, late-nineteenth-century American imperialism favoured strategic bases and commercial expansion, yet both ">While the British Empire relied on centuries of formal territorial rule...</button>
-        <button type="button" class="starter-chip" data-insert-target="comparativeAngle" data-insert-text="Although separated by scale and chronology, British and American imperialisms converged around ">Although separated by scale and chronology, British and American imperialisms...</button>
-        <button type="button" class="starter-chip" data-insert-target="comparativeAngle" data-insert-text="Both videos reveal that maritime supremacy and ideological self-justification were central to Anglo-American expansion, even though ">Both videos reveal that maritime supremacy and ideological self-justification...</button>
-      </div>
-    </div>
-
-    <label class="self-check-pill">
-      <input type="checkbox" id="stage1CompareCheck" />
-      <span>Self-check: My angle explicitly compares <strong>both</strong> powers rather than describing only one.</span>
-    </label>
-  </section>
-
-  <!-- STAGE 2 -->
-  <section class="card stage-panel" id="stage2" style="display: none;">
-    <div class="card-header">
-      <div class="card-title-group">
-        <span class="step-badge">8–15 min</span>
-        <h2>Stage 2 · Structuring a Two-Block Analytical Outline</h2>
-      </div>
-      <div>
-        <button type="button" class="btn-secondary btn-sm" data-goto-stage="1">← Stage 1</button>
-        <button type="button" class="btn-primary btn-sm" data-goto-stage="3">Next: Stage 3 →</button>
-      </div>
-    </div>
-
-    <div class="instruction-box">
-      Organise your paragraph into <strong>two tight analytical moves</strong> in note form (no full prose yet): first cross-analyse convergences and divergences between Britain and the US; then evaluate what these dynamics reveal about power and post-imperial <span class="dict-term" data-dict-term="hegemony">hegemony</span> today.
-    </div>
-
-    <div class="two-col">
-      <div class="video-card uk">
-        <h3>Block 1 · Comparative Dynamics (Convergences vs. Divergences)</h3>
-        <p style="font-size: 0.84rem; color: var(--ink-soft); margin: 4px 0 10px;">
-          Pair economic, strategic, and ideological evidence from both videos side by side (e.g. <span class="dict-term" data-dict-term="raw materials">raw materials</span>, <span class="dict-term" data-dict-term="naval dominance">naval dominance</span>, <span class="dict-term" data-dict-term="civilising mission">civilising mission</span> vs. <span class="dict-term" data-dict-term="Manifest Destiny">Manifest Destiny</span>).
-        </p>
-        <textarea id="outlineBlock1" style="width: 100%; min-height: 125px;" placeholder="- Shared drivers: markets, naval chokepoints, cultural superiority&#10;- Key divergence: formal colonial empire (UK) vs. strategic/commercial sphere (US)..."></textarea>
-      </div>
-
-      <div class="video-card us">
-        <h3>Block 2 · Contemporary Echo &amp; Post-Imperial Legacy</h3>
-        <p style="font-size: 0.84rem; color: var(--ink-soft); margin: 4px 0 10px;">
-          Formulate a <span class="dict-term" data-dict-term="nuance">nuanced</span> hypothesis on how <span class="dict-term" data-dict-term="hard power">hard power</span> has mutated into <span class="dict-term" data-dict-term="soft power">soft power</span>, economic leverage, or contested historical memory today.
-        </p>
-        <textarea id="outlineBlock2" style="width: 100%; min-height: 125px;" placeholder="- Shift from formal annexation to global bases, trade &amp; cultural influence&#10;- Enduring debates over postcolonial memory and global governance..."></textarea>
-      </div>
-    </div>
-
-    <div class="connector-bar">
-      <div class="connector-group-label">Click a C1 link word to add it to Block 1 or Block 2:</div>
-      <div style="margin-bottom: 6px; font-size: 0.79rem; color: var(--muted);">Target block:
-        <label style="margin-right: 10px;"><input type="radio" name="connTarget" value="outlineBlock1" checked /> Block 1</label>
-        <label><input type="radio" name="connTarget" value="outlineBlock2" /> Block 2</label>
-      </div>
-      <div class="chip-row">
-        <button type="button" class="conn-chip" data-conn="Whereas ">Whereas</button>
-        <button type="button" class="conn-chip" data-conn="Conversely, ">Conversely,</button>
-        <button type="button" class="conn-chip" data-conn="By contrast, ">By contrast,</button>
-        <button type="button" class="conn-chip" data-conn="In a similar vein, ">In a similar vein,</button>
-        <button type="button" class="conn-chip" data-conn="Nevertheless, ">Nevertheless,</button>
-        <button type="button" class="conn-chip" data-conn="Consequently, ">Consequently,</button>
-        <button type="button" class="conn-chip" data-conn="In turn, ">In turn,</button>
-        <button type="button" class="conn-chip" data-conn="To a large extent, ">To a large extent,</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- STAGE 3 -->
-  <section class="card stage-panel" id="stage3" style="display: none;">
-    <div class="card-header">
-      <div class="card-title-group">
-        <span class="step-badge crimson">15–35 min</span>
-        <h2>Stage 3 · Writing Your Analytical Paragraph (Target: 180–220 Words)</h2>
-      </div>
-      <div>
-        <button type="button" class="btn-secondary btn-sm" data-goto-stage="2">← Stage 2</button>
-        <button type="button" class="btn-primary btn-sm" data-goto-stage="4">Next: Proofread &amp; PDF →</button>
-      </div>
-    </div>
-
-    <div class="instruction-box">
-      Write a <strong>single continuous analytical paragraph</strong> (no bullet points). Synthesise both videos directly, vary your syntax, and keep your spelling variety consistent throughout—either British English (<em>civilising, decolonisation, favoured</em>) or American English (<em>civilizing, decolonization, favored</em>), without mixing both.
-    </div>
-
-    <div class="editor-layout">
-      <div>
-        <div class="word-meter-card">
-          <div class="word-meter-top">
-            <span>Word count: <strong id="wordCountNum">0</strong> / 180–220 words</span>
-            <span id="wordCountStatus" style="color: var(--muted);">Aim for 180–220 words</span>
-          </div>
-          <div class="meter-track">
-            <div class="meter-fill" id="wordMeterFill"></div>
-          </div>
-        </div>
-
-        <textarea id="essayDraft" class="essay-area" placeholder="Write your continuous comparative analytical paragraph here..."></textarea>
-
-        <div class="editor-tools-row">
-          <button type="button" class="btn-secondary btn-sm" id="lookupSelectionBtn">Look up selected word in UK Dictionary</button>
-          <span id="liveSpellingHint" style="font-size: 0.81rem; color: var(--muted);">Spelling consistency: waiting for text</span>
-        </div>
-
-        <div class="coach-panel">
-          <h4>Live Structural Paragraph Coach (Non-Generative Guidance)</h4>
-          <ul class="coach-list" id="paragraphCoachList">
-            <li>Start drafting to see live structural feedback on length, sentence rhythm, and comparative connectors.</li>
-          </ul>
-        </div>
-      </div>
-
-      <!-- Right Side Reference & Lexicon Panel -->
-      <aside class="side-panel">
-        <div class="side-tabs">
-          <button type="button" class="side-tab-btn active" data-side-tab="lexicon">C1 Lexical Bank</button>
-          <button type="button" class="side-tab-btn" data-side-tab="outline">My Outline &amp; Angle</button>
-        </div>
-
-        <div id="sideLexiconView">
-          <p style="font-size: 0.8rem; color: var(--muted); margin: 0 0 8px;">
-            Click a term to insert it at your cursor, or click <strong>ⓘ</strong> to read its British English definition first.
-          </p>
-          <div class="chip-row" id="lexicalBankChips"></div>
-        </div>
-
-        <div id="sideOutlineView" style="display: none; font-size: 0.84rem;">
-          <div style="margin-bottom: 10px;">
-            <strong style="color: var(--uk-navy);">Comparative Angle:</strong>
-            <div id="refAngle" style="background: #fff; border: 1px solid var(--border-soft); padding: 8px; border-radius: 7px; margin-top: 4px; color: var(--ink-soft);">No angle entered yet.</div>
-          </div>
-          <div style="margin-bottom: 10px;">
-            <strong style="color: var(--uk-navy);">Block 1 (Comparison):</strong>
-            <div id="refBlock1" style="background: #fff; border: 1px solid var(--border-soft); padding: 8px; border-radius: 7px; margin-top: 4px; white-space: pre-wrap; color: var(--ink-soft);">No notes yet.</div>
-          </div>
-          <div>
-            <strong style="color: var(--us-red);">Block 2 (Contemporary Echo):</strong>
-            <div id="refBlock2" style="background: #fff; border: 1px solid var(--border-soft); padding: 8px; border-radius: 7px; margin-top: 4px; white-space: pre-wrap; color: var(--ink-soft);">No notes yet.</div>
-          </div>
-        </div>
-      </aside>
-    </div>
-  </section>
-
-  <!-- STAGE 4 -->
-  <section class="card stage-panel" id="stage4" style="display: none;">
-    <div class="card-header">
-      <div class="card-title-group">
-        <span class="step-badge">35–45 min</span>
-        <h2>Stage 4 · Critical Proofreading, Self-Assessment &amp; Pearltrees PDF Export</h2>
-      </div>
-      <div style="display: flex; align-items: center; gap: 8px;">
-        <span class="stage-pill" id="stage4StatusBadge">In Review</span>
-        <button type="button" class="btn-secondary btn-sm" data-goto-stage="3">← Back to Stage 3</button>
-      </div>
-    </div>
-
-    <div class="completion-banner" id="completionBanner">
-      <strong>Submission Ready for Pearltrees:</strong> Your work has been marked complete. Download your sealed PDF worksheet below to upload directly into your Pearltrees team folder.
-    </div>
-
-    <div class="stage4-grid">
-      <!-- Left Column: Draft Preview, Highlighter & Proofreading -->
-      <div>
-        <div class="draft-review-box">
-          <div class="draft-review-header">
-            <div>
-              <strong style="color: var(--uk-navy); font-size: 0.95rem;">Your Draft for Proofreading</strong>
-              <span id="stage4WordCount" style="margin-left: 8px; font-size: 0.82rem; font-weight: 700; color: var(--uk-red);">(0 words)</span>
-            </div>
-            <div style="display: flex; gap: 6px;">
-              <button type="button" class="btn-secondary btn-sm" id="toggleInlineEditBtn">Edit text inline</button>
-              <button type="button" class="btn-primary btn-sm" data-goto-stage="3">Quick Edit in Stage 3 →</button>
-            </div>
-          </div>
-
-          <div class="draft-preview-text" id="draftPreviewBox">Your paragraph from Stage 3 will appear here automatically.</div>
-          <textarea id="inlineEditArea" class="essay-area" style="display: none; min-height: 180px;"></textarea>
-
-          <div style="margin-top: 10px;">
-            <label for="highlightTermsInput" style="display: block; font-size: 0.81rem; font-weight: 700; color: var(--ink-soft); margin-bottom: 4px;">
-              Self-Reflection &amp; Live Highlighter: type 2+ key geopolitical terms you reinvested (separated by commas) to highlight them in your preview:
-            </label>
-            <input type="text" id="highlightTermsInput" style="width: 100%;" placeholder="e.g. hegemony, naval dominance, Manifest Destiny, decolonisation" />
-          </div>
-        </div>
-
-        <!-- UK / US Spelling Consistency Detector -->
-        <div class="spelling-box">
-          <div style="font-weight: 700; color: var(--uk-navy); margin-bottom: 5px;">UK / US Spelling Consistency Detector</div>
-          <div class="spelling-status neutral" id="spellingDetectorStatus">No UK/US variant pairs detected yet</div>
-          <p style="margin: 5px 0 0; color: var(--ink-soft); font-size: 0.83rem;">
-            <strong>Accepted varieties:</strong> American English spelling is accepted, provided you keep your spelling consistent throughout your piece—choose one variety (UK or US) and do not mix them.
-          </p>
-        </div>
-
-        <!-- Targeted Proofreading Pass -->
-        <div class="proofread-pass">
-          <strong style="color: var(--uk-navy);">Targeted Proofreading Pass (Self-Audit):</strong>
-          <ul>
-            <li><strong>Tense consistency:</strong> Past simple for historical actions (<em>sought, annexed, expanded</em>); present simple for your analytical argument and contemporary links (<em>illustrates, reveals, persists</em>).</li>
-            <li><strong>Spelling consistency (UK or US):</strong> Pick one variety and stick to it throughout—check <em>-ise / -isation</em> vs. <em>-ize / -ization</em> (<em>civilising / civilizing, decolonisation / decolonization, colonisation / colonization, industrialisation / industrialization, prioritise / prioritize, recognise / recognize, characterise / characterize</em>) and <em>-our</em> vs. <em>-or</em> (<em>favour / favor, behaviour / behavior, colour / color, endeavour / endeavor</em>), without mixing UK and US forms in the same text.</li>
-            <li><strong>Subject–verb agreement:</strong> Check singular vs. plural subjects across long clauses (e.g. <em>this shift shows</em> vs. <em>these policies show</em>).</li>
-            <li><strong>Word count calibration:</strong> Trim wordy fillers or expand thin clauses so your draft sits cleanly around 180–220 words.</li>
-          </ul>
-        </div>
-      </div>
-
-      <!-- Right Column: C1 Checklist & PDF Export -->
-      <div>
-        <h3 style="margin: 0 0 10px; font-size: 1rem; color: var(--uk-navy);">C1 Quality Assurance Checklist</h3>
-
-        <label class="checklist-item">
-          <input type="checkbox" class="c1-check" id="chk1" />
-          <div>
-            <strong>1. Genuine Cross-Referencing (<span class="dict-term" data-dict-term="synthesis">Synthesis</span>)</strong><br />
-            I have synthesised and compared both videos throughout rather than summarising them sequentially.
-          </div>
-        </label>
-
-        <label class="checklist-item">
-          <input type="checkbox" class="c1-check" id="chk2" />
-          <div>
-            <strong>2. Conceptual Precision (AMC)</strong><br />
-            I clearly distinguished economic drivers (markets, resources), strategic tools (<span class="dict-term" data-dict-term="naval dominance">naval power</span>), and ideological rationales (<span class="dict-term" data-dict-term="civilising mission">civilising mission</span> / <span class="dict-term" data-dict-term="Manifest Destiny">Manifest Destiny</span>).
-          </div>
-        </label>
-
-        <label class="checklist-item">
-          <input type="checkbox" class="c1-check" id="chk3" />
-          <div>
-            <strong>3. <span class="dict-term" data-dict-term="nuance">Nuanced</span> &amp; Balanced Argumentation</strong><br />
-            I avoided sweeping generalisations and qualified my claims using appropriate <span class="dict-term" data-dict-term="hedging">hedging</span> and concessive clauses.
-          </div>
-        </label>
-
-        <label class="checklist-item">
-          <input type="checkbox" class="c1-check" id="chk4" />
-          <div>
-            <strong>4. Syntactic Variety &amp; Spelling Consistency (UK or US)</strong><br />
-            I used complex sentence structures, accurate tenses, and consistent spelling throughout—either British (<em>civilising, decolonisation, favoured</em>) or American (<em>civilizing, decolonization, favored</em>), without mixing both.
-          </div>
-        </label>
-
-        <label class="checklist-item">
-          <input type="checkbox" class="c1-check" id="chk5" />
-          <div>
-            <strong>5. Target Word Count (180–220 Words)</strong><br />
-            My paragraph is concise, dense, and falls within or close to the 180–220 word requirement.
-          </div>
-        </label>
-
-        <!-- PDF Export & Pearltrees Panel -->
-        <div class="export-panel">
-          <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
-            <strong style="color: var(--uk-navy); font-size: 0.95rem;">Pearltrees PDF Submission &amp; Integrity Audit</strong>
-            <span style="font-size: 0.81rem; font-weight: 700; color: var(--uk-red);">Tab exits recorded: <span id="exportTabExits">0</span></span>
-          </div>
-          <p style="font-size: 0.82rem; color: var(--ink-soft); margin: 6px 0 10px;">
-            Export your work as a <strong>sealed PDF worksheet</strong> (embedding your final paragraph, notes, spelling audit, tab-exit log, and verification code) to drop straight into your Pearltrees team folder.
-          </p>
-
-          <div class="export-actions">
-            <button type="button" class="btn-crimson" id="downloadPdfBtn">Download Sealed PDF Worksheet (.pdf)</button>
-            <button type="button" class="btn-primary" id="markCompleteBtn">Mark Complete &amp; Ready</button>
-            <button type="button" class="btn-secondary" id="copyParagraphOnlyBtn">Copy Final Paragraph + Audit Stamp</button>
-          </div>
-
-          <div class="fallback-copy-box" id="fallbackCopyBox">
-            <label for="fallbackCopyTextarea" style="display: block; font-size: 0.79rem; font-weight: 700; color: var(--uk-navy); margin-bottom: 4px;">
-              Ready-to-copy paragraph + audit stamp (press Ctrl+C / Cmd+C if needed):
-            </label>
-            <textarea id="fallbackCopyTextarea" readonly></textarea>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
+<div class="foot" id="foot"><span class="need" id="need"></span><button class="btn alt" id="next" disabled>Étape suivante →</button></div>
 </main>
 
-<!-- Floating Dictionary Definition Popover -->
-<div class="dict-popover" id="dictPopover" role="dialog" aria-modal="false" aria-labelledby="dictPopWord">
-  <div class="dict-pop-head">
-    <div>
-      <div class="dict-pop-word" id="dictPopWord">Term</div>
-      <div class="dict-pop-ipa" id="dictPopIpa">/ˈtɜːm/</div>
-    </div>
-    <button type="button" class="btn-ghost btn-sm" id="closeDictPopoverBtn" aria-label="Close definition">✕</button>
-  </div>
-  <span class="dict-pop-pos" id="dictPopPos">noun</span>
-  <p class="dict-pop-def" id="dictPopDef">Definition text.</p>
-  <div class="dict-pop-ex" id="dictPopEx">Example sentence.</div>
-  <div style="display: flex; justify-content: flex-end; gap: 6px;">
-    <button type="button" class="btn-primary btn-sm" id="insertDictTermBtn">+ Insert into Essay</button>
-  </div>
-</div>
-
-<!-- Persistent UK Dictionary Drawer -->
-<div class="dict-drawer-backdrop" id="dictDrawerBackdrop">
-  <div class="dict-drawer" role="dialog" aria-label="C1 British English Dictionary">
-    <div class="dict-drawer-header">
-      <div>
-        <strong style="font-size: 1.05rem;">C1 British English Glossary</strong>
-        <div style="font-size: 0.78rem; color: #CBD5E1;">33 geopolitical &amp; analytical terms with UK IPA</div>
-      </div>
-      <button type="button" class="btn-secondary btn-sm" id="closeDictDrawerBtn">Close</button>
-    </div>
-    <div class="dict-drawer-controls">
-      <input type="text" id="dictSearchInput" placeholder="Search a word or definition..." />
-      <div class="cat-pills" id="dictCatPills">
-        <button type="button" class="cat-pill active" data-cat="All">All</button>
-        <button type="button" class="cat-pill" data-cat="Power &amp; Strategy">Power &amp; Strategy</button>
-        <button type="button" class="cat-pill" data-cat="Ideology &amp; Culture">Ideology &amp; Culture</button>
-        <button type="button" class="cat-pill" data-cat="Economy &amp; Trade">Economy &amp; Trade</button>
-        <button type="button" class="cat-pill" data-cat="Decline &amp; Legacy">Decline &amp; Legacy</button>
-        <button type="button" class="cat-pill" data-cat="Analytical Essay">Analytical Essay</button>
-      </div>
-    </div>
-    <div class="dict-drawer-list" id="dictDrawerList"></div>
-  </div>
-</div>
-
-<div class="toast" id="toast">Ready</div>
+<div id="away"><div class="card"><h3>Tu as quitté la page</h3><p id="awayTxt">Cette sortie est enregistrée dans le bilan du professeur.</p><button class="btn alt" id="back">Reprendre l'atelier</button></div></div>
 
 <script>
-(function () {
-  "use strict";
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const wc=s=>s.replace(/<[^>]+>/g,'').trim().split(/\s+/).filter(Boolean).length;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mmss=ms=>{ms=Math.max(0,Math.round(ms/1000));return String(Math.floor(ms/60)).padStart(2,'0')+':'+String(ms%60).padStart(2,'0');};
+const TOTAL=50*60000, KEY='b2c1-imperialism-atelier';
 
-  /* =========================================================
-     1. BRITISH ENGLISH C1 DICTIONARY (33 ENTRIES)
-  ========================================================= */
-  const DICTIONARY = [
-    {
-      term: "hegemony",
-      ipa: "/hɪˈɡem.ə.ni/",
-      pos: "noun",
-      cat: "Power & Strategy",
-      def: "Political, economic, or military predominance or leadership of one state over others.",
-      ex: "British naval hegemony was gradually challenged by rising industrial powers in the late nineteenth century.",
-      aliases: ["hegemonic"]
-    },
-    {
-      term: "imperialism",
-      ipa: "/ɪmˈpɪə.ri.ə.lɪ.zəm/",
-      pos: "noun",
-      cat: "Power & Strategy",
-      def: "A policy of extending a country's power and influence through colonisation, military force, or economic control.",
-      ex: "Late-nineteenth-century American imperialism marked a decisive break with continental isolationism.",
-      aliases: ["imperial", "imperialistic"]
-    },
-    {
-      term: "naval dominance",
-      ipa: "/ˈneɪ.vəl ˈdɒm.ɪ.nəns/",
-      pos: "noun phrase",
-      cat: "Power & Strategy",
-      def: "Command of the seas enabling a state to protect trade routes, project force, and deter rivals.",
-      ex: "Both Britain's Royal Navy and Admiral Mahan's Great White Fleet relied on naval dominance to secure global reach.",
-      aliases: ["naval power", "maritime supremacy"]
-    },
-    {
-      term: "annexation",
-      ipa: "/ˌæn.ekˈseɪ.ʃən/",
-      pos: "noun",
-      cat: "Power & Strategy",
-      def: "The formal act of incorporating a territory into the domain of a state.",
-      ex: "The annexation of Hawaii provided the United States with a vital Pacific refuelling station.",
-      aliases: ["annex", "annexed"]
-    },
-    {
-      term: "protectorate",
-      ipa: "/prəˈtek.tər.ət/",
-      pos: "noun",
-      cat: "Power & Strategy",
-      def: "A state or territory that is controlled and protected by a stronger sovereign power while retaining local rulers.",
-      ex: "Britain frequently governed strategic regions as protectorates rather than through costly direct administration.",
-      aliases: ["protectorates"]
-    },
-    {
-      term: "indirect rule",
-      ipa: "/ˌɪn.daɪˈrekt ruːl/",
-      pos: "noun phrase",
-      cat: "Power & Strategy",
-      def: "A system of governance in which an imperial power exercises control through existing local elites and institutions.",
-      ex: "Indirect rule allowed Britain to administer vast populations with a relatively small civil service.",
-      aliases: []
-    },
-    {
-      term: "sphere of influence",
-      ipa: "/sfɪər əv ˈɪn.flu.əns/",
-      pos: "noun phrase",
-      cat: "Power & Strategy",
-      def: "A region in which an external power claims exclusive political, economic, or military privileges without formal annexation.",
-      ex: "In the Caribbean and Latin America, Washington favoured a sphere of influence over traditional settler colonies.",
-      aliases: ["spheres of influence"]
-    },
-    {
-      term: "isolationism",
-      ipa: "/ˌaɪ.səˈleɪ.ʃən.ɪ.zəm/",
-      pos: "noun",
-      cat: "Power & Strategy",
-      def: "A foreign policy of remaining apart from the political affairs or entanglements of other countries.",
-      ex: "Industrial growth and overseas ambitions led the United States to abandon nineteenth-century isolationism.",
-      aliases: ["isolationist"]
-    },
-    {
-      term: "hard power",
-      ipa: "/ˌhɑːd ˈpaʊər/",
-      pos: "noun phrase",
-      cat: "Power & Strategy",
-      def: "The use of military force and economic coercion to influence the behaviour of other states.",
-      ex: "Gunboat diplomacy and fortified naval bases exemplified imperial hard power.",
-      aliases: []
-    },
-    {
-      term: "soft power",
-      ipa: "/ˌsɒft ˈpaʊər/",
-      pos: "noun phrase",
-      cat: "Power & Strategy",
-      def: "The ability to shape the preferences of others through culture, political values, language, and institutions rather than coercion.",
-      ex: "Today, the global reach of the English language remains a potent vector of Anglo-American soft power.",
-      aliases: []
-    },
-    {
-      term: "geopolitical",
-      ipa: "/ˌdʒiː.əʊ.pəˈlɪt.ɪ.kəl/",
-      pos: "adjective",
-      cat: "Power & Strategy",
-      def: "Relating to politics, especially international relations, as influenced by geographical factors.",
-      ex: "Control of the Panama Canal offered immense geopolitical leverage between the Atlantic and Pacific oceans.",
-      aliases: ["geopolitics"]
-    },
-    {
-      term: "Manifest Destiny",
-      ipa: "/ˌmæn.ɪ.fest ˈdes.tɪ.ni/",
-      pos: "proper noun",
-      cat: "Ideology & Culture",
-      def: "The nineteenth-century belief that the expansion of the United States across North America—and later overseas—was divinely ordained.",
-      ex: "Once the western frontier closed, Manifest Destiny was reinterpreted to justify overseas expansion.",
-      aliases: []
-    },
-    {
-      term: "civilising mission",
-      ipa: "/ˈsɪv.ɪ.laɪ.zɪŋ ˈmɪʃ.ən/",
-      pos: "noun phrase",
-      cat: "Ideology & Culture",
-      def: "The self-serving imperial rationale claiming that Western powers had a moral duty to bring progress, law, and Christianity to colonised peoples.",
-      ex: "Both British administrators and American progressives invoked a civilising mission to mask economic self-interest.",
-      aliases: ["civilizing mission", "civilising"]
-    },
-    {
-      term: "Social Darwinism",
-      ipa: "/ˌsəʊ.ʃəl ˈdɑː.wɪ.nɪ.zəm/",
-      pos: "noun",
-      cat: "Ideology & Culture",
-      def: "The pseudo-scientific application of 'survival of the fittest' to human societies and nations to justify racial hierarchy and conquest.",
-      ex: "Social Darwinism encouraged late-nineteenth-century imperialists to view global competition as a test of national vitality.",
-      aliases: []
-    },
-    {
-      term: "paternalism",
-      ipa: "/pəˈtɜː.nəl.ɪ.zəm/",
-      pos: "noun",
-      cat: "Ideology & Culture",
-      def: "The attitude of governing others in a fatherly manner, restricting their autonomy on the claim that it is for their own good.",
-      ex: "Imperial paternalism denied colonised subjects political self-determination while claiming to uplift them.",
-      aliases: ["paternalistic"]
-    },
-    {
-      term: "exceptionalism",
-      ipa: "/ɪkˈsep.ʃən.əl.ɪ.zəm/",
-      pos: "noun",
-      cat: "Ideology & Culture",
-      def: "The belief that a nation is uniquely distinct from and morally superior to other countries.",
-      ex: "American exceptionalism framed overseas intervention as a benevolent crusade rather than traditional empire-building.",
-      aliases: []
-    },
-    {
-      term: "mercantilism",
-      ipa: "/ˈmɜː.kən.taɪ.lɪ.zəm/",
-      pos: "noun",
-      cat: "Economy & Trade",
-      def: "An economic doctrine holding that a nation's wealth depends on maximising exports, accumulating bullion, and controlling colonial trade.",
-      ex: "Early British imperial policy was rooted in mercantilism, restricting colonies to trading solely with the metropole.",
-      aliases: ["mercantilist"]
-    },
-    {
-      term: "raw materials",
-      ipa: "/ˌrɔː məˈtɪə.ri.əlz/",
-      pos: "noun phrase",
-      cat: "Economy & Trade",
-      def: "Unprocessed natural resources such as cotton, rubber, minerals, or sugar used in industrial manufacturing.",
-      ex: "Territorial expansion guaranteed steady access to cheap raw materials for domestic factories.",
-      aliases: ["raw material"]
-    },
-    {
-      term: "surplus",
-      ipa: "/ˈsɜː.pləs/",
-      pos: "noun / adj.",
-      cat: "Economy & Trade",
-      def: "An excess of production or goods beyond what a domestic market can consume.",
-      ex: "Rapid industrialisation left the United States with a surplus of manufactured goods requiring foreign buyers.",
-      aliases: []
-    },
-    {
-      term: "exploitation",
-      ipa: "/ˌek.splɔɪˈteɪ.ʃən/",
-      pos: "noun",
-      cat: "Economy & Trade",
-      def: "The unfair use of people or natural resources for one's own economic profit.",
-      ex: "Beneath the rhetoric of progress lay the systematic economic exploitation of colonised territories.",
-      aliases: ["exploit"]
-    },
-    {
-      term: "decolonisation",
-      ipa: "/ˌdiː.kɒl.ə.naɪˈzeɪ.ʃən/",
-      pos: "noun",
-      cat: "Decline & Legacy",
-      def: "The process by which colonies gain political independence from a ruling imperial power.",
-      ex: "Following the Second World War, anti-colonial nationalism accelerated the decolonisation of the British Empire.",
-      aliases: ["decolonization"]
-    },
-    {
-      term: "imperial overstretch",
-      ipa: "/ɪmˈpɪə.ri.əl ˈəʊ.və.stretʃ/",
-      pos: "noun phrase",
-      cat: "Decline & Legacy",
-      def: "A situation in which an empire's military and administrative commitments exceed its economic capacity to sustain them.",
-      ex: "Two world wars exposed Britain's acute imperial overstretch, forcing a retreat from global commitments.",
-      aliases: ["overstretch"]
-    },
-    {
-      term: "sovereignty",
-      ipa: "/ˈsɒv.rɪn.ti/",
-      pos: "noun",
-      cat: "Decline & Legacy",
-      def: "Supreme authority of a state to govern itself without external interference.",
-      ex: "Post-war independence movements demanded full national sovereignty rather than dominion status.",
-      aliases: ["sovereign"]
-    },
-    {
-      term: "legacy",
-      ipa: "/ˈleɡ.ə.si/",
-      pos: "noun",
-      cat: "Decline & Legacy",
-      def: "The long-lasting impact of past events, institutions, or policies on the present.",
-      ex: "The geopolitical legacy of Anglo-American expansion remains visible in global trade networks and military alliances.",
-      aliases: ["legacies"]
-    },
-    {
-      term: "postcolonial",
-      ipa: "/ˌpəʊst.kəˈləʊ.ni.əl/",
-      pos: "adjective",
-      cat: "Decline & Legacy",
-      def: "Occurring or existing after the end of colonial rule, or examining its lasting cultural and political effects.",
-      ex: "Contemporary debates over historical memory reflect unresolved postcolonial tensions.",
-      aliases: ["post-colonial"]
-    },
-    {
-      term: "Commonwealth",
-      ipa: "/ˈkɒm.ən.welθ/",
-      pos: "proper noun",
-      cat: "Decline & Legacy",
-      def: "A voluntary association of independent states, most of which were formerly territories of the British Empire.",
-      ex: "The Commonwealth illustrates how formal imperial rule evolved into diplomatic and cultural cooperation.",
-      aliases: []
-    },
-    {
-      term: "thesis",
-      ipa: "/ˈθiː.sɪs/",
-      pos: "noun",
-      cat: "Analytical Essay",
-      def: "The central analytical argument or claim that guides a piece of academic writing.",
-      ex: "Open your paragraph with a clear comparative thesis rather than a chronological summary.",
-      aliases: []
-    },
-    {
-      term: "synthesis",
-      ipa: "/ˈsɪn.θə.sɪs/",
-      pos: "noun",
-      cat: "Analytical Essay",
-      def: "The combination of ideas from multiple sources into a unified, comparative analysis.",
-      ex: "A C1 response achieves genuine synthesis by weaving both videos together in every point.",
-      aliases: ["synthesised", "synthesising"]
-    },
-    {
-      term: "nuance",
-      ipa: "/ˈnjuː.ɑːns/",
-      pos: "noun / verb",
-      cat: "Analytical Essay",
-      def: "A subtle distinction or shade of meaning that avoids oversimplification.",
-      ex: "Adding nuance means acknowledging similarities between the two empires without erasing their structural differences.",
-      aliases: ["nuanced"]
-    },
-    {
-      term: "hedging",
-      ipa: "/ˈhedʒ.ɪŋ/",
-      pos: "noun",
-      cat: "Analytical Essay",
-      def: "Cautious academic phrasing (such as 'arguably', 'to a large extent', or 'tended to') used to qualify claims accurately.",
-      ex: "Effective hedging prevents sweeping generalisations when assessing contemporary imperial legacies.",
-      aliases: []
-    },
-    {
-      term: "concessive",
-      ipa: "/kənˈses.ɪv/",
-      pos: "adjective",
-      cat: "Analytical Essay",
-      def: "Expressing a contrast or acknowledging an opposing point (e.g. using 'although', 'albeit', or 'despite').",
-      ex: "Concessive clauses elevate syntactic complexity and demonstrate balanced critical judgement.",
-      aliases: []
-    },
-    {
-      term: "convergence",
-      ipa: "/kənˈvɜː.dʒəns/",
-      pos: "noun",
-      cat: "Analytical Essay",
-      def: "The process of two or more phenomena becoming similar or coming together.",
-      ex: "Economic self-interest represented a major point of convergence between British and American expansion.",
-      aliases: ["convergences", "converged"]
-    },
-    {
-      term: "divergence",
-      ipa: "/daɪˈvɜː.dʒəns/",
-      pos: "noun",
-      cat: "Analytical Essay",
-      def: "A difference or separation in direction, method, or development.",
-      ex: "The primary divergence lay in Britain's formal territorial empire versus Washington's preference for strategic bases.",
-      aliases: ["divergences"]
-    }
+/* ---------- étapes et consignes ---------- */
+const STEPS=[
+{name:"Accueil",min:0},
+{name:"1 · Les modèles",min:10,title:"Étape 1 · Comparer les deux modèles",
+ ol:["Lis le <b>modèle B2</b> en entier, à voix basse.","Lis le <b>modèle C1</b> en entier. Repère les idées communes aux deux paragraphes.","Clique sur <b>au moins 10 passages surlignés</b>, avec au moins un passage de chaque couleur. Lis l'explication et la prononciation.","Utilise les boutons de couleur pour n'afficher qu'une catégorie à la fois.","Note dans ton cahier <b>5 expressions C1</b> que tu veux retenir."]},
+{name:"2 · Straight to the point",min:15,title:"Étape 2 · Aller droit au but",
+ ol:["Pour chaque règle, lis la phrase « Avant » et <b>cherche d'abord seul</b> comment l'alléger.","Clique sur « Voir la version allégée » et compare avec ton idée.","Dans la partie B, <b>écris ta propre version</b> de chaque phrase. Essaie de respecter le nombre de mots maximum.","Clique ensuite sur « Voir une proposition ». Ta version est alors enregistrée telle quelle."]},
+{name:"3 · Lexique",min:8,title:"Étape 3 · Enrichir son lexique",
+ ol:["Lis les quatre listes « mot passe-partout → mot C1 ».","Lis la <b>prononciation</b> de chaque mot C1 et répète-le à voix basse.","Cache les listes avec ta main et <b>teste-toi</b> : B2 → C1.","Quand tu es prêt, clique sur « Je suis prêt » : <b>les listes disparaissent</b> et l'exercice d'association commence.","Réfléchis avant de cliquer : <b>chaque erreur est comptée</b>."]},
+{name:"4 · Défi",min:8,title:"Étape 4 · Défi lexical",
+ ol:["Complète les 8 phrases <b>sans regarder ton cahier</b>. La première lettre est donnée.","Clique sur « Vérifier ». <b>Le score de ta première tentative</b> est enregistré.","Pour chaque erreur, <b>une aide apparaît</b> : d'abord le sens du mot, puis les lettres, enfin la réponse.","Corrige et vérifie à nouveau. Moins tu utilises d'aides, mieux c'est."]},
+{name:"5 · Vos phrases",min:7,title:"Étape 5 · Les meilleures phrases de la classe",
+ ol:["Lis les phrases de la classe et l'explication de chacune.","Clique sur <b>au moins 2 phrases</b> dont tu veux réutiliser la structure.","Écris <b>ta propre phrase C1</b> (au moins 12 mots) en réutilisant une de ces structures."]},
+{name:"Fin",min:0}
+];
+
+/* ---------- données ---------- */
+const B2=`British and American imperialism <span class="b2w" data-p="goals">had similar goals</span>: both <span class="b2w" data-p="want">wanted</span> raw materials, new markets and <span class="b2w" data-p="wider">a larger sphere of influence</span>, and both relied on naval dominance. They also <span class="b2w" data-p="belief">believed in their cultural superiority</span>. <span class="b2w" data-p="however">However, their methods were different.</span> Britain built <span class="b2w" data-p="vast">a large territorial empire</span> and used hard power, <span class="b2w" data-p="whereas">while</span> the USA <span class="b2w" data-p="sought">preferred</span> strategic bases, <span class="b2w" data-p="exbases">for example in Hawaii</span>, and the Panama Canal. <span class="b2w" data-p="1945">After the Second World War,</span> decolonisation <span class="b2w" data-p="eroded">weakened</span> the British Empire, while the USA <span class="b2w" data-p="emerged">became</span> a global superpower. <span class="b2w" data-p="question">Today, their influence still exists.</span> English is <span class="b2w" data-p="lingua">spoken all over the world</span>, the USA <span class="b2w" data-p="shapes">dominates</span> the global economy, and the British Museum still displays <span class="b2w" data-p="artefacts">objects from former colonies</span>, which creates debates about postcolonial legacy.`;
+const CAT={verb:"Verbe précis",lex:"Nom / adjectif",nu:"Nuance",link:"Connecteur",syn:"Syntaxe",ex:"Exemple intégré"};
+const C1=[
+["Although separated by scale and chronology,","syn","","British and American imperialism had similar goals.","Ouverture par une concession : dès la première ligne, tu montres que tu vois les différences et les points communs. La phrase entre directement dans l'idée, sans parler des documents."],
+" British and American imperialisms ",
+["converged around","verb","goals","had similar goals","Un seul verbe précis remplace « avoir + nom ». <i>Converge</i> fait image : deux trajectoires qui se rejoignent."],
+" the same ambitions: ",
+["securing","verb","want","wanted","<i>Want</i> exprime un désir. <i>Secure</i> exprime une action : obtenir et garder sous contrôle."],
+" raw materials, new markets and ",
+["a wider sphere of influence","lex","wider","a larger sphere of influence","Collocation fixe : on dit <i>a wider sphere of influence</i>. Une collocation juste vaut plus qu'un mot rare."],
+", and controlling the sea, ",
+["where every country on earth exchanges goods","syn","","(absent)","Une relative explique en quelques mots <b>pourquoi</b> la mer compte. Le B2 affirme, le C1 justifie."],
+". Both were also ",
+["driven by a belief in cultural superiority","verb","belief","They also believed in their cultural superiority","Le passif <i>driven by</i> fait de la croyance un moteur : c'est elle qui pousse les empires."],
+": Britain ",
+["claimed","verb","","said","<i>Claim</i> marque une prise de distance : c'est ce que les Britanniques prétendaient, pas forcément la vérité."],
+" to bring modernity to the territories it ",
+["colonised","lex","","colonised","Orthographe britannique : <i>-ise</i>. Les Américains écrivent <i>colonized</i>.",1],
+", while Americans saw their expansion as ",
+["divinely ordained","nu","","God wanted them to expand","Deux mots au lieu de cinq, et c'est le vocabulaire exact du <i>Manifest Destiny</i>."],
+". ",
+["Their methods, however, differed markedly.","link","however","However, their methods were different.","<i>However</i> en incise, au milieu de la phrase, est plus élégant qu'en tête. Le verbe <i>differ</i> et l'adverbe <i>markedly</i> remplacent <i>were different</i>."],
+" Britain built ",
+["a vast territorial empire","lex","vast","a large territorial empire","<i>Vast</i> évoque l'étendue géographique. <i>Large</i> ne dit que la taille."],
+" ",
+["rooted in","verb","","based on","Métaphore de la racine : le système était profondément ancré dans le mercantilisme."],
+" mercantilism, naval dominance and indirect rule, ",
+["whereas","link","whereas","while","<i>Whereas</i> marque une opposition nette. <i>While</i> peut aussi vouloir dire « pendant que »."],
+" the United States, ",
+["left with a surplus of industrial goods once the Western frontier had closed","syn","","(absent)","Participiale + cause : la phrase explique <b>pourquoi</b> les États-Unis cherchent des marchés. Ici, le past perfect est justifié : la frontière se ferme <b>avant</b>."],
+", ",
+["sought","verb","sought","preferred","<i>Seek / sought / sought</i> : chercher activement à obtenir. Verbe irrégulier à connaître."],
+" a strategic and commercial sphere of influence, built on the Panama Canal and on naval bases ",
+["stretching from the Caribbean to Hawaii","ex","exbases","for example in Hawaii","L'exemple est intégré à la phrase au lieu d'être ajouté avec <i>for example</i>. Deux lieux montrent l'étendue du réseau."],
+". ",
+["After 1945, their fortunes diverged:","link","1945","After the Second World War,","Date précise, verbe qui fait écho à <i>converged</i> au début, et deux-points qui annoncent l'explication."],
+" ",
+["imperial overstretch","lex","","too much expansion","Notion historique précise : un empire trop étendu pour ses moyens."],
+" and independence movements, ",
+["epitomised by Gandhi's Salt March","ex","","for example Gandhi","<i>Epitomise</i> : être l'exemple parfait de. L'exemple devient un argument.",1],
+", ",
+["gradually","nu","","(absent)","L'adverbe nuance : l'empire ne s'est pas effondré d'un coup."],
+" ",
+["eroded","verb","eroded","weakened","<i>Erode</i> : user peu à peu, comme l'eau sur la roche. Plus précis que <i>weaken</i>."],
+" the British Empire, while the USA ",
+["emerged as","verb","emerged","became","<i>Emerge as</i> : apparaître comme une puissance nouvelle. <i>Become</i> va partout."],
+" a global superpower. ",
+["Yet has their influence truly ended?","link","question","Today, their influence still exists.","<i>Yet</i> introduit l'écho contemporain. La question rhétorique (avec inversion) relance l'argumentation au lieu de l'affirmer."],
+" ",
+["At its height","lex","","When it was the biggest","Expression figée : à son apogée."],
+", the British Empire ruled ",
+["a quarter of the world's population","ex","","(absent)","Un chiffre précis vaut mieux qu'un adjectif comme <i>huge</i>."],
+"; today, English is ",
+["the global lingua franca","lex","lingua","spoken all over the world","Terme exact pour une langue commune utilisée entre locuteurs de langues différentes."],
+", American hegemony ",
+["still shapes","verb","shapes","dominates","<i>Shape</i> : donner forme. Plus nuancé que <i>dominate</i>, et <i>still</i> fait le lien passé / présent."],
+" the world ",
+["in political, economic and social terms","syn","","(absent)","Tournure idiomatique pour énumérer des domaines. Erreur fréquente : <i>in a political aspects</i>."],
+", and the British Museum continues to display ",
+["artefacts","lex","artefacts","objects","Orthographe britannique : <i>artefacts</i> (US : <i>artifacts</i>). Mot exact pour un objet ancien de valeur historique.",1],
+" from countries that are now free."
+];
+const PHON={
+"Although separated by scale and chronology,":["although /ɔːlˈðəʊ/ · chronology /krəˈnɒlədʒi/","accent sur « nol » : kro-NO-lo-dji"],
+"converged around":["converge /kənˈvɜːdʒ/","accent sur la 2e syllabe"],
+"securing":["secure /sɪˈkjʊə/","accent sur « cure »"],
+"a wider sphere of influence":["sphere /sfɪə/ · influence /ˈɪnfluəns/","influence : accent sur la 1re syllabe, contrairement au français"],
+"where every country on earth exchanges goods":["earth /ɜːθ/ · exchange /ɪksˈtʃeɪndʒ/","earth : voyelle longue /ɜː/ et « th » final"],
+"driven by a belief in cultural superiority":["belief /bɪˈliːf/ · superiority /suːˌpɪəriˈɒrəti/","superiority : accent principal sur « o »"],
+"claimed":["/kleɪmd/","-ed se prononce /d/ : une seule syllabe"],
+"colonised":["/ˈkɒlənaɪzd/","accent sur la 1re syllabe ; -ed se prononce /d/"],
+"divinely ordained":["/dɪˈvaɪnli ɔːˈdeɪnd/","ordained : -ed se prononce /d/, deux syllabes"],
+"Their methods, however, differed markedly.":["methods /ˈmeθədz/ · markedly /ˈmɑːkɪdli/","markedly a 3 syllabes : le -ed se prononce /ɪd/ devant -ly"],
+"a vast territorial empire":["vast /vɑːst/ · territorial /ˌterəˈtɔːriəl/ · empire /ˈempaɪə/","territorial : accent sur « to »"],
+"rooted in":["/ˈruːtɪd/","après un « t », -ed se prononce /ɪd/"],
+"whereas":["/weərˈæz/","accent sur la 2e syllabe"],
+"left with a surplus of industrial goods once the Western frontier had closed":["surplus /ˈsɜːpləs/ · industrial /ɪnˈdʌstriəl/ · frontier /ˈfrʌntɪə/","industrial : accent sur « dus »"],
+"sought":["/sɔːt/","rime avec caught et thought : le « gh » est muet"],
+"stretching from the Caribbean to Hawaii":["Caribbean /ˌkærɪˈbiːən/ · Hawaii /həˈwaɪi/","Caribbean : accent sur « bee »"],
+"After 1945, their fortunes diverged:":["1945 /ˌnaɪntiːn ˈfɔːti faɪv/ · fortunes /ˈfɔːtʃuːnz/ · diverge /daɪˈvɜːdʒ/","diverge : « daï », pas « di »"],
+"imperial overstretch":["/ɪmˈpɪəriəl ˈəʊvəstretʃ/","imperial : accent sur « pee »"],
+"epitomised by Gandhi's Salt March":["epitomise /ɪˈpɪtəmaɪz/ · Gandhi /ˈɡændi/","epitomise : 4 syllabes, accent sur « pi »"],
+"gradually":["/ˈɡrædʒuəli/","« dj » au milieu du mot"],
+"eroded":["/ɪˈrəʊdɪd/","après un « d », -ed se prononce /ɪd/"],
+"emerged as":["/ɪˈmɜːdʒd əz/","-ed se prononce /d/ : emerged a 2 syllabes"],
+"Yet has their influence truly ended?":["truly /ˈtruːli/ · ended /ˈendɪd/","intonation descendante en fin de question rhétorique"],
+"At its height":["height /haɪt/","pas de son « th » : rime avec night"],
+"a quarter of the world's population":["quarter /ˈkwɔːtə/ · world /wɜːld/ · population /ˌpɒpjuˈleɪʃn/","world : une seule syllabe"],
+"the global lingua franca":["/ˌlɪŋɡwə ˈfræŋkə/","lingua : « gwe »"],
+"still shapes":["shapes /ʃeɪps/",""],
+"in political, economic and social terms":["political /pəˈlɪtɪkl/ · economic /ˌiːkəˈnɒmɪk/ · social /ˈsəʊʃl/","political : accent sur « li » ; economic : accent sur « no »"],
+"artefacts":["/ˈɑːtɪfækts/","accent sur la 1re syllabe"]
+};
+const RULES=[
+["Entre directement dans l'idée","Ne décris pas les documents : le correcteur les connaît.","These two videos deal with different conquests of the world by two different countries, Britain and America.","Although separated by scale and chronology, British and American imperialisms converged around the same ambitions."],
+["Une idée par phrase","Si tu t'essouffles en lisant ta phrase à voix haute, coupe-la.","Also for the US, even if today it's not comparable, the US empire seems to be finished, their influence is still existing today.","Although the US empire seems to have ended, its influence still exists today."],
+["Trois éléments maximum dans une liste","Au-delà, plus personne ne retient rien : choisis les plus importants.","American imperialism favoured strategic bases, sea power, overseas expansion, industrial development and commercial expansion.","American imperialism favoured strategic bases, sea power and commercial expansion."],
+["Un verbe fort plutôt que « verbe faible + nom »","<i>make an exportation</i>, <i>have a domination</i>… : le vrai verbe existe souvent.","They used their own resources to make exportation and gain profits.","They exported their surplus goods for profit."],
+["Supprime les mots vides","<i>really, very, extremely, a lot of, things</i> : ils prennent de la place et n'apportent aucune information.","Independence movements, like in India with the extremely famous Gandhi, really weakened the British Empire.","Independence movements, such as Gandhi's in India, weakened the British Empire."],
+["Remplace l'adjectif par un fait","<i>huge</i> ou <i>very big</i> ne prouvent rien. Un chiffre ou un exemple, si.","The British Empire was a very, very big empire that controlled a lot of territories.","At its height, the British Empire ruled a quarter of the world's population."]
+];
+const RW=[
+["In these two videos, we can see that Britain and the USA both had the goal of getting raw materials and new markets.","Britain and the USA both sought raw materials and new markets.",11],
+["The USA made the decision to make an annexation of Hawaii because it was a place that was strategic for their navy.","The USA annexed Hawaii, a strategic naval base.",10],
+["There was a process of decolonisation that happened after the Second World War and it made the British Empire weaker and weaker.","After 1945, decolonisation gradually eroded the British Empire.",10],
+["Today, English is a language that is spoken by a lot of people all around the world, which is a thing that shows the influence of Britain.","Today, English is the global lingua franca, a lasting sign of British influence.",14],
+["The Americans really believed that God wanted them to expand, and they used this idea to justify the fact that they took new lands.","Americans believed their expansion was divinely ordained, which justified their annexations.",13]
+];
+const LEX=[
+["Verbes","verb",[["want","seek / pursue","/siːk/ · /pəˈsjuː/"],["use","rely on / draw on","/rɪˈlaɪ ɒn/ · /drɔː ɒn/"],["become","emerge as","/ɪˈmɜːdʒ əz/"],["weaken","erode / undermine","/ɪˈrəʊd/ · /ˌʌndəˈmaɪn/"],["take (a land)","annex / seize","/əˈneks/ · /siːz/"],["be based on","be rooted in","/ˈruːtɪd ɪn/"],["affect","shape","/ʃeɪp/"],["create debates about","fuel debates over","/ˈfjuːəl dɪˈbeɪts ˈəʊvə/"]]],
+["Noms et adjectifs","lex",[["big, large","vast","/vɑːst/"],["a larger sphere","a wider sphere of influence","/ˈwaɪdə sfɪər əv ˈɪnfluəns/"],["power, domination","hegemony","/hɪˈɡeməni/"],["at its biggest","at its height","/haɪt/"],["spoken everywhere","the global lingua franca","/ˌlɪŋɡwə ˈfræŋkə/"],["too much expansion","imperial overstretch","/ɪmˈpɪəriəl ˈəʊvəstretʃ/"],["objects","artefacts 🇬🇧","/ˈɑːtɪfækts/"]]],
+["Nuance","nu",[["very different","markedly different","/ˈmɑːkɪdli/"],["slowly","gradually","/ˈɡrædʒuəli/"],["quite similar","broadly similar","/ˈbrɔːdli/"],["really ended","truly ended","/ˈtruːli/"],["God's plan","divinely ordained","/dɪˈvaɪnli ɔːˈdeɪnd/"]]],
+["Connecteurs","link",[["However, … (en tête)","…, however, … (en incise)","/haʊˈevə/"],["while (opposition)","whereas","/weərˈæz/"],["But / However (pour relancer)","Yet","/jet/"],["for example","such as / epitomised by","/sʌtʃ əz/ · /ɪˈpɪtəmaɪzd/"],["that is to say","namely","/ˈneɪmli/"],["After the war,","After 1945, … :","/ˌnaɪntiːn ˈfɔːti faɪv/"]]]
+];
+const PAIRS=[["wanted","sought"],["used","relied on"],["became","emerged as"],["weakened","eroded"],["based on","rooted in"],["big","vast"],["created debates about","fuelled debates over"],["spoken everywhere","the global lingua franca"]];
+const GAPS=[
+["Both empires","s…","new markets for their surplus goods.",["sought"],"prétérit de <i>seek</i> : chercher activement à obtenir (B2 : <i>wanted</i>)"],
+["The British Empire was","r…","in mercantilism and naval dominance.",["rooted"],"« enraciné », comme les racines d'un arbre (B2 : <i>based</i>)"],
+["After 1945, decolonisation gradually","e…","the British Empire.",["eroded","undermined"],"« a usé peu à peu », comme l'eau sur la roche (B2 : <i>weakened</i>)"],
+["The USA","e…","as a global superpower.",["emerged"],"« est apparu comme » une nouvelle puissance (B2 : <i>became</i>)"],
+["Imperial","o…","left Britain economically and militarily exhausted.",["overstretch"],"un empire « trop étendu » pour ses moyens : <i>over</i> + <i>stretch</i>"],
+["Americans saw their expansion as","d…","ordained.",["divinely"],"adverbe formé sur <i>divine</i> : voulu par Dieu"],
+["Today, English is the global","l… f…",".",["lingua franca"],"expression latine en deux mots : langue commune entre des peuples qui parlent des langues différentes"],
+["Their imperial past still","f…","debates over sovereignty and postcolonial legacy.",["fuels"],"« alimente », comme du carburant sur un feu (B2 : <i>creates</i>)"]
+];
+const Q=[
+["Although separated by scale and chronology, British and American imperialisms converged around the expansion of their territories.","Concession + verbe précis : une ouverture de niveau C1."],
+["Britain relied on centuries of formal territorial rule, whereas late-nineteenth-century American imperialism favoured strategic bases and sea power, yet both relied on trade routes and naval dominance.","Différences et points communs dans une seule phrase."],
+["Not only did the colonised peoples want independence, but they also organised resistance.","Inversion après <i>Not only</i> : structure d'insistance très appréciée."],
+["Britain had a vast, global empire rooted in mercantilism, naval dominance and indirect rule.","Trois notions précises, liste équilibrée."],
+["The closing of the Western frontier created a surplus of industrial goods, which forced the USA to find new markets.","Une chaîne de causes claire : le raisonnement est visible."],
+["Imperial overstretch and economic and military exhaustion after the two World Wars weakened Britain.","Notion historique exacte."],
+["Whereas Britain built a vast territorial empire, the United States sought a strategic and commercial sphere of influence.","Opposition nette, deux groupes nominaux qui se répondent."],
+["The British believed they could \"civilise\" their colonies and bring them progress.","Les guillemets marquent la prise de distance."],
+["Although their hard power has ended, does their soft power still endure?","Question rhétorique qui pose une vraie problématique."],
+["At its height, the British Empire ruled a quarter of the world's population; today, almost every educated person uses English.","Un fait précis relié au présent."],
+["Why does the British Museum continue to display artefacts from countries that are now free?","Un écho contemporain concret et engagé."],
+["Their imperial past still affects former colonies and creates debates about sovereignty and postcolonial legacy.","Un vocabulaire de synthèse juste, à enrichir avec <i>fuels debates over</i>."]
+];
+const HLN=C1.filter(x=>typeof x!=='string').length;
+
+/* ---------- état (enregistré dans le navigateur) ---------- */
+const fresh=()=>({name:'',started:0,cur:0,stepStart:[],stepEnd:[],seen:[],cats:[],rules:[],rw:['','','','',''],rwShown:[],mErr:0,mDone:[],gFirst:null,gTries:0,gVals:[],gLast:0,gErr:[0,0,0,0,0,0,0,0],gFirstWrong:[],lexReady:false,mMiss:[],favs:[],own:'',leaves:0,awayMs:0,reloads:0,ended:0,timeout:false});
+let S=fresh();
+try{const r=localStorage.getItem(KEY);if(r){S=Object.assign(fresh(),JSON.parse(r));if(S.started&&!S.ended)S.reloads++;}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
+
+/* ---------- consignes ---------- */
+function brief(i,todo){const s=STEPS[i];return `<h3>${s.title}</h3><span class="t">${s.min} min</span><ol>${s.ol.map(l=>`<li>${l}</li>`).join('')}</ol><div class="todo" id="todo${i}">${todo}</div>`;}
+const tick=(ok,t)=>`<span class="${ok?'ok':''}">${t}</span>`;
+function todo(i){
+  if(i===1){const c=new Set(S.cats).size;return tick(S.seen.length>=10,`Passages explorés : ${S.seen.length} / 10`)+tick(c===6,`Couleurs : ${c} / 6`);}
+  if(i===2){const r=S.rw.filter((t,k)=>S.rwShown.includes(k)).length;return tick(S.rules.length===6,`Règles lues : ${S.rules.length} / 6`)+tick(r===5,`Réécritures : ${r} / 5`);}
+  if(i===3)return tick(S.lexReady,S.lexReady?'Listes cachées':'Listes à lire')+tick(S.mDone.length===8,`Paires trouvées : ${S.mDone.length} / 8`)+`<span>Erreurs : ${S.mErr}</span>`;
+  if(i===4)return tick(S.gFirst!==null,S.gFirst===null?'Vérification : pas encore faite':`Première tentative : ${S.gFirst} / 8`);
+  if(i===5)return tick(S.favs.length>=2,`Phrases choisies : ${S.favs.length} / 2`)+tick(wc(S.own)>=12,`Ta phrase : ${wc(S.own)} / 12 mots`);
+  return '';
+}
+function done(i){
+  if(i===0)return S.name.trim().length>=2;
+  if(i===1)return S.seen.length>=10&&new Set(S.cats).size===6;
+  if(i===2)return S.rules.length===6&&S.rwShown.length===5;
+  if(i===3)return S.mDone.length===8;
+  if(i===4)return S.gFirst!==null;
+  if(i===5)return S.favs.length>=2&&wc(S.own)>=12;
+  return false;
+}
+const NEED=["","Explore au moins 10 passages, de toutes les couleurs.","Lis les 6 règles et fais les 5 réécritures.","Trouve les 8 paires.","Vérifie tes réponses au moins une fois.","Choisis 2 phrases et écris ta phrase (12 mots minimum)."];
+function refresh(){
+  const i=S.cur;
+  if(i>=1&&i<=5){const t=$('#todo'+i);if(t)t.innerHTML=todo(i);}
+  const ok=done(i);$('#next').disabled=!ok;
+  $('#need').textContent=ok?'':NEED[i]||'';
+  $('#next').textContent=i===5?'Terminer l\'atelier →':'Étape suivante →';
+  save();
+}
+
+/* ---------- navigation verrouillée ---------- */
+function drawNav(){$('#nav').innerHTML=STEPS.slice(1,6).map((s,k)=>{const i=k+1;return `<span class="${i<S.cur?'done':i===S.cur?'on':'lock'}">${s.name}</span>`;}).join('');}
+function show(i){
+  S.cur=i;$$('.screen').forEach(s=>s.classList.toggle('on',s.id==='s'+i));
+  $('#foot').style.display=(i>=1&&i<=5)?'flex':'none';
+  if(i>=1&&i<=5&&!S.stepStart[i])S.stepStart[i]=Date.now();
+  drawNav();refresh();window.scrollTo({top:0,behavior:'smooth'});
+}
+$('#next').addEventListener('click',()=>{if(!done(S.cur))return;S.stepEnd[S.cur]=Date.now();if(S.cur===5)finish(false);else show(S.cur+1);});
+function finish(timeout){
+  if(S.ended)return;S.ended=Date.now();S.timeout=timeout;if(S.cur>=1&&S.cur<=5&&!S.stepEnd[S.cur])S.stepEnd[S.cur]=S.ended;
+  if(timeout){$('#endTitle').textContent='Le temps est écoulé';$('#endMsg').textContent='L\'atelier est fermé. Lève la main et attends ton professeur. Ne clique pas sur le bouton ci-dessous : il est réservé au professeur.';}
+  show(6);
+}
+
+/* ---------- accueil ---------- */
+$('#name').value=S.name;
+$('#name').addEventListener('input',e=>{S.name=e.target.value;$('#start').disabled=!done(0);save();});
+$('#start').disabled=!done(0);
+$('#start').addEventListener('click',()=>{if(!done(0))return;S.started=Date.now();show(1);});
+
+/* ---------- étape 1 ---------- */
+$('#b1').innerHTML=brief(1,'');
+$('#b2p').innerHTML=B2;
+const c1=$('#c1');
+c1.innerHTML=C1.map((x,i)=>typeof x==='string'?x:`<span class="hl ${x[1]}" data-i="${i}" tabindex="0">${x[0]}${x[5]?'<span class="br">🇬🇧</span>':''}</span>`).join('');
+const phonHTML=k=>{const p=PHON[k];return p?`<p class="ipa"><b>Prononciation</b> <span>${p[0]}</span>${p[1]?`<i>${p[1]}</i>`:''}</p>`:'';};
+function markSeen(){$$('#c1 .hl').forEach(h=>h.classList.toggle('seen',S.seen.includes(+h.dataset.i)));}
+function explain(el){
+  const i=+el.dataset.i,x=C1[i];
+  $$('.hl.sel').forEach(h=>h.classList.remove('sel'));$$('.b2w.lit').forEach(h=>h.classList.remove('lit'));
+  el.classList.add('sel');
+  if(x[2]){const b=document.querySelector(`.b2w[data-p="${x[2]}"]`);if(b)b.classList.add('lit');}
+  const v=getComputedStyle(document.documentElement).getPropertyValue('--'+x[1]);
+  $('#panel').innerHTML=`<span class="pc" style="background:${v}">${CAT[x[1]]}</span><div class="pair"><span class="from">B2 : ${x[3]}</span><span class="arrow">→</span><span class="to">C1 : ${x[0]}</span></div><p class="why">${x[4]}</p>${phonHTML(x[0])}`;
+  if(!S.seen.includes(i))S.seen.push(i);S.cats.push(x[1]);S.cats=[...new Set(S.cats)];markSeen();refresh();
+}
+c1.addEventListener('click',e=>{const h=e.target.closest('.hl');if(h)explain(h)});
+c1.addEventListener('keydown',e=>{if(e.key==='Enter'){const h=e.target.closest('.hl');if(h)explain(h)}});
+$('#legend').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;
+  $$('.chip').forEach(c=>c.classList.toggle('on',c===b));const c=b.dataset.c;
+  $('#c1card').classList.toggle('focus',c!=='all');$$('#c1 .hl').forEach(h=>h.classList.toggle('match',h.classList.contains(c)));});
+markSeen();
+
+/* ---------- étape 2 ---------- */
+$('#b2').innerHTML=brief(2,'');
+$('#rules').innerHTML=RULES.map((r,i)=>`<div class="card rule"><h3><b>${i+1}</b>${r[0]}</h3><p class="hint" style="margin:-4px 0 10px">${r[1]}</p><div class="ba"><div class="before" data-n="${wc(r[2])}">${r[2]}</div><div class="after ${S.rules.includes(i)?'':'hide'}" id="ra${i}" data-n="${wc(r[3])}">${r[3]}</div><button class="btn ghost ${S.rules.includes(i)?'hide':''}" data-r="${i}">Voir la version allégée</button></div></div>`).join('');
+$('#rules').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;const i=+b.dataset.r;$('#ra'+i).classList.remove('hide');b.classList.add('hide');if(!S.rules.includes(i))S.rules.push(i);refresh();});
+$('#rewrite').innerHTML=RW.map((r,i)=>{const sh=S.rwShown.includes(i);return `<div class="ex-item"><p class="ex-src">${r[0]}<em>${wc(r[0])} mots · objectif : ${r[2]} max</em></p>
+<textarea id="t${i}" aria-label="Ta réécriture" placeholder="Ta version…" ${sh?'disabled':''}>${esc(S.rw[i])}</textarea>
+<div class="row"><span class="count" id="n${i}"></span><button class="btn ghost" data-m="${i}" ${sh||wc(S.rw[i])<4?'disabled':''}>Voir une proposition</button></div>
+<div class="${sh?'':'hide'}" id="m${i}" style="margin-top:10px"><div class="after" data-n="${wc(r[1])}">${r[1]}</div></div></div>`;}).join('');
+function rwCount(i){const k=wc(S.rw[i]),n=$('#n'+i);n.textContent=k+(k>1?' mots':' mot')+(k&&k<=RW[i][2]?' · objectif atteint ✓':'');n.classList.toggle('win',k>0&&k<=RW[i][2]);}
+RW.forEach((r,i)=>{rwCount(i);$('#t'+i).addEventListener('input',e=>{S.rw[i]=e.target.value;rwCount(i);const b=document.querySelector(`[data-m="${i}"]`);b.disabled=wc(S.rw[i])<4;refresh();});});
+$('#rewrite').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b||b.disabled)return;const i=+b.dataset.m;
+  if(!S.rwShown.includes(i))S.rwShown.push(i);$('#m'+i).classList.remove('hide');$('#t'+i).disabled=true;b.disabled=true;refresh();});
+
+/* ---------- étape 3 ---------- */
+$('#b3').innerHTML=brief(3,'');
+$('#lexgrid').innerHTML=LEX.map(g=>`<div class="card lexcol"><h3><span class="hl ${g[1]}" style="cursor:default">${g[0]}</span></h3><ul>${g[2].map(p=>`<li><span class="o">${p[0]}</span><span class="arrow">→</span><span class="n">${p[1]}</span><span class="lipa">${p[2]}</span></li>`).join('')}</ul></div>`).join('');
+const lexState=()=>{$('#lexzone').classList.toggle('hide',S.lexReady);$('#matchcard').classList.toggle('hide',!S.lexReady);};lexState();
+$('#ready').addEventListener('click',()=>{S.lexReady=true;lexState();save();window.scrollTo({top:0,behavior:'smooth'});});
+const shuf=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
+let pick=null;
+$('#mleft').innerHTML=shuf(PAIRS.map((p,i)=>`<button data-k="${i}" data-side="l" class="${S.mDone.includes(i)?'done':''}">${p[0]}</button>`)).join('');
+$('#mright').innerHTML=shuf(PAIRS.map((p,i)=>`<button data-k="${i}" data-side="r" class="${S.mDone.includes(i)?'done':''}">${p[1]}</button>`)).join('');
+const mc=()=>{$('#mcount').textContent=S.mDone.length+' / 8 · erreurs : '+S.mErr;$('#mcount').classList.toggle('win',S.mDone.length===8);};mc();
+document.querySelector('.match').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||b.classList.contains('done'))return;
+  if(!pick||pick.dataset.side===b.dataset.side){if(pick)pick.classList.remove('pick');pick=b;b.classList.add('pick');return;}
+  if(pick.dataset.k===b.dataset.k){[pick,b].forEach(x=>{x.classList.remove('pick');x.classList.add('done')});S.mDone.push(+b.dataset.k);}
+  else{S.mErr++;const lk=+(pick.dataset.side==='l'?pick:b).dataset.k;if(!S.mMiss.includes(lk))S.mMiss.push(lk);const p=pick;[p,b].forEach(x=>{x.classList.add('no');setTimeout(()=>x.classList.remove('no','pick'),400)});}
+  pick=null;mc();refresh();
+});
+
+/* ---------- étape 4 ---------- */
+$('#b4').innerHTML=brief(4,'');
+$('#gaps').innerHTML=GAPS.map((g,i)=>`<p class="gap">${i+1}. ${g[0]} <input id="g${i}" placeholder="${g[1]}" aria-label="Mot ${i+1}" autocomplete="off" spellcheck="false" value="${esc(S.gVals[i]||'')}">${g[2]==='.'?'':' '}${g[2]}</p><div class="aid" id="aid${i}"></div>`).join('');
+const pattern=w=>w.split(' ').map(x=>x.length<3?x:x[0]+' '+'_ '.repeat(x.length-2)+x[x.length-1]).join('   ');
+function aids(){GAPS.forEach((g,i)=>{const n=S.gErr[i]||0,a=$('#aid'+i),ok=$('#g'+i).classList.contains('ok');
+  if(!n||ok&&n===0){a.classList.remove('on');return;}
+  let t=`<b>Aide 1 · sens :</b> ${g[4]}`;
+  if(n>=2)t+=`<br><b>Aide 2 · lettres :</b> <code>${pattern(g[3][0])}</code> (${g[3][0].replace(/ /g,'').length} lettres)`;
+  if(n>=3)t+=`<br><b>Aide 3 · réponse :</b> ${g[3][0]}`;
+  a.innerHTML=t;a.classList.add('on');});}
+GAPS.forEach((g,i)=>$('#g'+i).addEventListener('input',e=>{S.gVals[i]=e.target.value;save();}));
+function grade(count){let s=0;GAPS.forEach((g,i)=>{const inp=$('#g'+i),v=inp.value.trim().toLowerCase().replace(/\s+/g,' ');const ok=g[3].includes(v);inp.classList.toggle('ok',ok);inp.classList.toggle('ko',!ok);if(ok)s++;else if(count)S.gErr[i]=(S.gErr[i]||0)+1;});return s;}
+$('#check').addEventListener('click',()=>{const first=S.gFirst===null;const s=grade(true);S.gTries++;S.gLast=s;
+  if(first){S.gFirst=s;S.gFirstWrong=GAPS.map((g,i)=>i).filter(i=>S.gErr[i]>0);}
+  aids();$('#score').textContent=`${s} / 8`+(s===8?' · parfait !':' · lis les aides et corrige les cases rouges');refresh();});
+if(S.gTries){grade(false);aids();$('#score').textContent=`${S.gLast} / 8`;}
+
+/* ---------- étape 5 ---------- */
+$('#b5').innerHTML=brief(5,'');
+$('#quotes').innerHTML=Q.map((q,i)=>`<button class="card qc ${S.favs.includes(i)?'pick':''}" data-q="${i}"><p>${q[0]}</p><div class="why"><b>Pourquoi ça marche :</b> ${q[1]}</div></button>`).join('');
+$('#quotes').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;const i=+b.dataset.q;
+  S.favs=S.favs.includes(i)?S.favs.filter(x=>x!==i):[...S.favs,i];b.classList.toggle('pick');refresh();});
+$('#own').value=S.own;
+const oc=()=>{const k=wc(S.own),n=$('#ownc');n.textContent=k+(k>1?' mots':' mot');n.classList.toggle('win',k>=12);};oc();
+$('#own').addEventListener('input',e=>{S.own=e.target.value;oc();refresh();});
+
+/* ---------- chronos ---------- */
+function clock(){
+  if(!S.started||S.cur===7){return;}
+  const now=S.ended||Date.now(),left=TOTAL-(now-S.started);
+  $('#t-all').textContent=mmss(left);$('#ck-all').classList.toggle('danger',left<5*60000);
+  const i=S.cur;
+  if(i>=1&&i<=5){const used=now-S.stepStart[i],max=STEPS[i].min*60000;
+    $('#t-step').textContent=mmss(used)+' / '+STEPS[i].min+':00';$('#ck-step').classList.toggle('late',used>max);}
+  else $('#t-step').textContent='--:--';
+  if(left<=0&&!S.ended)finish(true);
+}
+setInterval(clock,1000);
+
+/* ---------- sorties de page ---------- */
+let hiddenAt=0;
+const active=()=>S.started&&!S.ended;
+document.addEventListener('visibilitychange',()=>{
+  if(!active())return;
+  if(document.hidden){hiddenAt=Date.now();}
+  else if(hiddenAt){S.leaves++;S.awayMs+=Date.now()-hiddenAt;hiddenAt=0;save();
+    $('#awayTxt').textContent=`Sortie n° ${S.leaves}. Elle est enregistrée dans le bilan du professeur.`;$('#away').classList.add('on');}
+});
+$('#back').addEventListener('click',()=>$('#away').classList.remove('on'));
+window.addEventListener('beforeunload',e=>{if(active()){e.preventDefault();e.returnValue='';}});
+
+/* ---------- retour personnalisé ---------- */
+const C1MARK=['although','whereas','yet','not only','which','while','namely','epitomised','epitomized','sought','emerged','eroded','rooted','driven by','markedly','gradually','at its height','such as','fuels','fuelled','lingua franca','hegemony','overstretch','divinely','vast','shape','converged'];
+function feedback(){
+  const P=[],M=[],G=[];
+  const rwOk=S.rwShown.filter(i=>wc(S.rw[i])<=RW[i][2]);
+  const rwLong=S.rwShown.filter(i=>wc(S.rw[i])>RW[i][2]);
+  const rwShort=S.rwShown.filter(i=>wc(S.rw[i])<Math.ceil(wc(RW[i][1])*0.6));
+  const own=S.own.toLowerCase(),marks=C1MARK.filter(m=>own.includes(m));
+  const t=i=>S.stepStart[i]&&S.stepEnd[i]?S.stepEnd[i]-S.stepStart[i]:0;
+  const late=[1,2,3,4,5].filter(i=>t(i)>STEPS[i].min*60000*1.2);
+  const fast=[1,2].filter(i=>t(i)&&t(i)<STEPS[i].min*60000*0.3);
+  /* points forts */
+  if(S.seen.length>=20)P.push(`Tu as exploré le modèle C1 en profondeur (${S.seen.length} passages sur ${HLN}).`);
+  if(rwOk.length>=4)P.push(`Tu sais aller droit au but : ${rwOk.length} réécritures sur 5 respectent le nombre de mots.`);
+  if(S.mDone.length===8&&S.mErr<=1)P.push('Ton lexique est solide : association réussie presque sans erreur.');
+  if(S.gFirst!==null&&S.gFirst>=6)P.push(`Tu as bien mémorisé le vocabulaire C1 : ${S.gFirst} / 8 dès la première tentative.`);
+  if(marks.length>=2)P.push(`Ta phrase personnelle réutilise des outils C1 : <i>${marks.slice(0,4).join(', ')}</i>.`);
+  if(S.leaves===0&&!S.timeout)P.push('Tu as travaillé avec concentration, sans quitter la page.');
+  /* points faibles et conseils */
+  if(S.timeout){M.push('Tu n\'as pas terminé l\'atelier dans les 50 minutes.');G.push('Surveille le chrono de chaque étape : quand il passe à l\'orange, termine et avance.');}
+  if(S.seen.length<15){M.push(`Tu as peu exploré le modèle C1 (${S.seen.length} passages).`);G.push('Reprends le modèle C1 et lis l\'explication de chaque passage surligné : c\'est là que se trouvent les outils à réutiliser.');}
+  if(rwLong.length){M.push(rwLong.length>1?`Certaines réécritures restent trop longues (n° ${rwLong.map(i=>i+1).join(', ')}).`:`La réécriture n° ${rwLong[0]+1} reste trop longue.`);G.push('Avant d\'écrire, barre les mots vides (<i>really, a lot of, the fact that, there is</i>) et remplace « <i>make / have</i> + nom » par un verbe fort.');}
+  if(rwShort.length){M.push(rwShort.length>1?`Les réécritures n° ${rwShort.map(i=>i+1).join(', ')} sont très courtes : vérifie que tu n'as perdu aucune idée.`:`La réécriture n° ${rwShort[0]+1} est très courte : vérifie que tu n'as perdu aucune idée.`);G.push('Aller droit au but, c\'est supprimer les mots inutiles, pas les idées : compare ta phrase avec l\'original, idée par idée.');}
+  if(S.mErr>=3){M.push(`Tu as fait ${S.mErr} erreurs à l\'association.`);G.push(`Revois ces paires dans ton cahier : ${S.mMiss.map(k=>`<i>${PAIRS[k][0]} → ${PAIRS[k][1]}</i>`).join(' ; ')}.`);}
+  const miss=(S.gFirstWrong||[]).map(i=>GAPS[i][3][0]);
+  if(S.gFirst!==null&&S.gFirst<6){M.push(`Au défi, plusieurs mots ne sont pas encore mémorisés (${S.gFirst} / 8 au premier essai).`);G.push(`Recopie ces mots avec leur prononciation et une phrase d'exemple : <i>${miss.join(', ')}</i>.`);}
+  else if(miss.length){G.push(`Mots à revoir : <i>${miss.join(', ')}</i>.`);}
+  const aid3=(S.gErr||[]).filter(n=>n>=3).length;
+  if(aid3){M.push(`Tu as eu besoin de la réponse pour ${aid3} mot${aid3>1?'s':''} du défi.`);}
+  if(wc(S.own)>=12&&marks.length<2){M.push('Ta phrase personnelle reste au niveau B2.');G.push('Ouvre ta phrase par <i>Although</i> ou <i>Whereas</i>, utilise un verbe précis (<i>sought, eroded, emerged as</i>) et intègre un exemple concret.');}
+  if(S.leaves>0){M.push(`Tu as quitté la page ${S.leaves} fois.`);G.push('Pendant l\'atelier, reste sur la page : chaque interruption te fait perdre le fil.');}
+  if(late.length)M.push(`Tu as dépassé le temps prévu : ${late.map(i=>STEPS[i].name.replace(/^\d · /,'')).join(', ')}.`);
+  if(fast.length){M.push(`Tu es allé très vite : ${fast.map(i=>STEPS[i].name.replace(/^\d · /,'')).join(', ')}.`);G.push('Prends le temps de lire les explications : aller vite ne veut pas dire avoir compris.');}
+  if(!P.length)P.push('Tu as mené l\'atelier jusqu\'au bout : c\'est une base pour progresser.');
+  if(!M.length)M.push('Rien à signaler : très bon travail.');
+  if(!G.length)G.push('Prochaine étape : dans ton prochain paragraphe, utilise au moins une concession, un verbe précis et un exemple intégré.');
+  return {P,M,G};
+}
+
+/* ---------- bilan prof ---------- */
+let holdT=null;const hold=$('#hold'),bar=hold.querySelector('i');
+const hStart=e=>{e.preventDefault();bar.style.transition='width 2s linear';bar.style.width='100%';holdT=setTimeout(openBilan,2000);};
+const hStop=()=>{clearTimeout(holdT);bar.style.transition='none';bar.style.width='0';};
+hold.addEventListener('pointerdown',hStart);['pointerup','pointerleave','pointercancel'].forEach(t=>hold.addEventListener(t,hStop));
+function pill(ok,t){return `<span class="pill ${ok===true?'ok':ok===false?'ko':'mid'}">${t}</span>`;}
+function openBilan(){
+  hStop();S.cur=7;save();$('.clocks').style.display='none';
+  $$('.screen').forEach(s=>s.classList.toggle('on',s.id==='s7'));$('#foot').style.display='none';
+  $('#nav').innerHTML='<span class="on">Bilan professeur</span>';
+  const dur=(S.ended||Date.now())-S.started;
+  const rwOk=S.rwShown.filter(i=>wc(S.rw[i])<=RW[i][2]).length;
+  const stepsDone=[1,2,3,4,5].filter(i=>S.stepEnd[i]&&done(i)).length;
+  const complete=stepsDone===5&&!S.timeout;
+  $('#bTitle').textContent='Bilan · '+(S.name||'Élève');
+  $('#bSub').textContent=`${new Date(S.started).toLocaleDateString('fr-FR')} · durée : ${mmss(dur)} sur 50:00 · `+(S.timeout?'atelier arrêté par la limite de temps':'atelier terminé par l\'élève');
+  const k=(cls,lab,val)=>`<div class="kpi ${cls}"><small>${lab}</small><b>${val}</b></div>`;
+  $('#kpis').innerHTML=
+    k(complete?'good':'bad','Travail',complete?'Complet':'Incomplet')+
+    k(stepsDone===5?'good':stepsDone>=3?'mid':'bad','Étapes terminées',stepsDone+' / 5')+
+    k(S.seen.length>=20?'good':S.seen.length>=10?'mid':'bad','Passages C1 explorés',S.seen.length+' / '+HLN)+
+    k(rwOk>=4?'good':rwOk>=2?'mid':'bad','Réécritures dans l\'objectif',rwOk+' / 5')+
+    k(S.mErr<=2?'good':S.mErr<=5?'mid':'bad','Erreurs à l\'association',S.mErr)+
+    k(S.gFirst===null?'bad':S.gFirst>=6?'good':S.gFirst>=4?'mid':'bad','Défi, 1re tentative',S.gFirst===null?'non fait':S.gFirst+' / 8')+
+    k(S.leaves===0?'good':S.leaves<=2?'mid':'bad','Sorties de la page',S.leaves+(S.leaves?' ('+mmss(S.awayMs)+')':''))+
+    k(S.reloads===0?'good':'mid','Rechargements',S.reloads);
+  const res=[
+    `${S.seen.length} passages explorés, ${new Set(S.cats).size} / 6 couleurs`,
+    `${S.rules.length} / 6 règles lues, ${S.rwShown.length} / 5 réécritures (${rwOk} dans l'objectif)`,
+    `${S.mDone.length} / 8 paires, ${S.mErr} erreur${S.mErr>1?'s':''}`,
+    S.gFirst===null?'non fait':`${S.gFirst} / 8 à la 1re tentative, ${S.gLast} / 8 à la dernière (${S.gTries} vérification${S.gTries>1?'s':''})`,
+    `${S.favs.length} phrases choisies, phrase personnelle de ${wc(S.own)} mots`
   ];
-
-  const LEXICAL_CHIPS = [
-    "hegemony",
-    "naval dominance",
-    "mercantilism",
-    "raw materials",
-    "surplus",
-    "Manifest Destiny",
-    "civilising mission",
-    "Social Darwinism",
-    "annexation",
-    "protectorate",
-    "indirect rule",
-    "sphere of influence",
-    "isolationism",
-    "imperial overstretch",
-    "decolonisation",
-    "sovereignty",
-    "hard power",
-    "soft power",
-    "legacy",
-    "postcolonial"
-  ];
-
-  /* UK vs US Spelling Pairs for Consistency Detection */
-  const SPELLING_PAIRS = [
-    { uk: "civilising", us: "civilizing" },
-    { uk: "civilisation", us: "civilization" },
-    { uk: "decolonisation", us: "decolonization" },
-    { uk: "colonisation", us: "colonization" },
-    { uk: "industrialisation", us: "industrialization" },
-    { uk: "prioritise", us: "prioritize" },
-    { uk: "prioritised", us: "prioritized" },
-    { uk: "recognise", us: "recognize" },
-    { uk: "recognised", us: "recognized" },
-    { uk: "characterise", us: "characterize" },
-    { uk: "characterised", us: "characterized" },
-    { uk: "emphasise", us: "emphasize" },
-    { uk: "emphasised", us: "emphasized" },
-    { uk: "favour", us: "favor" },
-    { uk: "favoured", us: "favored" },
-    { uk: "behaviour", us: "behavior" },
-    { uk: "colour", us: "color" },
-    { uk: "endeavour", us: "endeavor" },
-    { uk: "endeavoured", us: "endeavored" },
-    { uk: "harbour", us: "harbor" },
-    { uk: "defence", us: "defense" },
-    { uk: "analyse", us: "analyze" },
-    { uk: "analysed", us: "analyzed" }
-  ];
-
-  /* =========================================================
-     2. STATE & PERSISTENCE
-  ========================================================= */
-  const STORAGE_KEY = "amc_transatlantic_workshop_v2";
-
-  let state = {
-    activeStage: 1,
-    secondsLeft: 45 * 60,
-    studentName: "",
-    studentClass: "",
-    ukDrivers: "",
-    ukTools: "",
-    ukLimits: "",
-    usDrivers: "",
-    usTools: "",
-    usLimits: "",
-    comparativeAngle: "",
-    stage1CompareCheck: false,
-    outlineBlock1: "",
-    outlineBlock2: "",
-    essayDraft: "",
-    highlightTerms: "",
-    checks: { chk1: false, chk2: false, chk3: false, chk4: false, chk5: false },
-    completed: false,
-    tabExits: 0,
-    exitTimestamps: []
-  };
-
-  function loadState() {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        state = Object.assign({}, state, parsed);
-      }
-    } catch (e) {
-      /* Ignore storage errors */
-    }
-  }
-
-  function saveState() {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    } catch (e) {
-      /* Ignore storage errors */
-    }
-  }
-
-  /* =========================================================
-     3. TOAST NOTIFICATION
-  ========================================================= */
-  let toastTimer = null;
-  function showToast(msg) {
-    const el = document.getElementById("toast");
-    el.textContent = msg;
-    el.classList.add("show");
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.classList.remove("show"), 2800);
-  }
-
-  /* =========================================================
-     4. DEBOUNCED TAB-EXIT MONITOR (PEARLTREES AUDIT)
-  ========================================================= */
-  let lastExitRecordedAt = 0;
-  function recordTabExit(reason) {
-    const now = Date.now();
-    if (now - lastExitRecordedAt < 1800) return;
-    lastExitRecordedAt = now;
-    state.tabExits = (state.tabExits || 0) + 1;
-    const stamp = new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-    state.exitTimestamps.push(`${stamp} (${reason})`);
-    saveState();
-    renderTabExits();
-  }
-
-  function renderTabExits() {
-    const count = state.tabExits || 0;
-    document.getElementById("tabExitCount").textContent = count;
-    document.getElementById("exportTabExits").textContent = count;
-    const badge = document.getElementById("tabExitBadge");
-    if (count > 0) {
-      badge.classList.add("warn");
-    } else {
-      badge.classList.remove("warn");
-    }
-  }
-
-  document.addEventListener("visibilitychange", () => {
-    if (document.hidden) {
-      recordTabExit("tab hidden");
-    }
-  });
-
-  window.addEventListener("blur", () => {
-    recordTabExit("window unfocused");
-  });
-
-  /* =========================================================
-     5. 45-MINUTE WORKSHOP TIMER
-  ========================================================= */
-  let timerInterval = null;
-  let timerRunning = false;
-  const alertedMilestones = new Set();
-
-  function formatTime(sec) {
-    const m = Math.floor(sec / 60);
-    const s = sec % 60;
-    return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
-  }
-
-  function updateTimerUI() {
-    document.getElementById("timerDisplay").textContent = formatTime(state.secondsLeft);
-    const elapsedMin = (45 * 60 - state.secondsLeft) / 60;
-    const label = document.getElementById("timerStageLabel");
-    if (elapsedMin < 8) {
-      label.textContent = "Stage 1 · 0–8 min";
-    } else if (elapsedMin < 15) {
-      label.textContent = "Stage 2 · 8–15 min";
-    } else if (elapsedMin < 35) {
-      label.textContent = "Stage 3 · 15–35 min";
-    } else {
-      label.textContent = "Stage 4 · 35–45 min";
-    }
-  }
-
-  function toggleTimer() {
-    const btn = document.getElementById("timerToggleBtn");
-    if (timerRunning) {
-      clearInterval(timerInterval);
-      timerRunning = false;
-      btn.textContent = "Resume";
-      return;
-    }
-    timerRunning = true;
-    btn.textContent = "Pause";
-    timerInterval = setInterval(() => {
-      if (state.secondsLeft > 0) {
-        state.secondsLeft -= 1;
-        saveState();
-        updateTimerUI();
-        const elapsed = 45 * 60 - state.secondsLeft;
-        if (elapsed === 8 * 60 && !alertedMilestones.has(8)) {
-          alertedMilestones.add(8);
-          showToast("8 minutes elapsed — consider moving to Stage 2 (Outline).");
-        } else if (elapsed === 15 * 60 && !alertedMilestones.has(15)) {
-          alertedMilestones.add(15);
-          showToast("15 minutes elapsed — time to begin Stage 3 (Writing).");
-        } else if (elapsed === 35 * 60 && !alertedMilestones.has(35)) {
-          alertedMilestones.add(35);
-          showToast("35 minutes elapsed — move to Stage 4 for proofreading & PDF export.");
-        }
-      } else {
-        clearInterval(timerInterval);
-        timerRunning = false;
-        btn.textContent = "Finished";
-        showToast("45 minutes complete! Export your sealed PDF for Pearltrees.");
-      }
-    }, 1000);
-  }
-
-  document.getElementById("timerToggleBtn").addEventListener("click", toggleTimer);
-  document.getElementById("timerResetBtn").addEventListener("click", () => {
-    clearInterval(timerInterval);
-    timerRunning = false;
-    state.secondsLeft = 45 * 60;
-    alertedMilestones.clear();
-    document.getElementById("timerToggleBtn").textContent = "Start";
-    saveState();
-    updateTimerUI();
-  });
-
-  /* =========================================================
-     6. STAGE NAVIGATION
-  ========================================================= */
-  function setStage(stageNum) {
-    state.activeStage = Number(stageNum);
-    saveState();
-    document.querySelectorAll(".stage-panel").forEach((el, idx) => {
-      el.style.display = idx + 1 === state.activeStage ? "block" : "none";
-    });
-    document.querySelectorAll(".stage-tab").forEach((btn) => {
-      btn.classList.toggle("active", Number(btn.dataset.stageBtn) === state.activeStage);
-    });
-    if (state.activeStage === 3) {
-      refreshSideOutline();
-    }
-    if (state.activeStage === 4) {
-      refreshStage4Preview();
-    }
-  }
-
-  document.querySelectorAll("[data-stage-btn]").forEach((btn) => {
-    btn.addEventListener("click", () => setStage(btn.dataset.stageBtn));
-  });
-
-  document.querySelectorAll("[data-goto-stage]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      setStage(btn.dataset.gotoStage);
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    });
-  });
-
-  /* =========================================================
-     7. DICTIONARY LOOKUP, POPOVER & DRAWER
-  ========================================================= */
-  let currentPopoverEntry = null;
-
-  function findDictionaryEntry(query) {
-    if (!query) return null;
-    const clean = query.trim().toLowerCase().replace(/[.,;:!?()"'“”‘’]+/g, "");
-    if (!clean) return null;
-    let found = DICTIONARY.find(
-      (e) => e.term.toLowerCase() === clean || (e.aliases && e.aliases.some((a) => a.toLowerCase() === clean))
-    );
-    if (!found) {
-      found = DICTIONARY.find(
-        (e) => e.term.toLowerCase().startsWith(clean) || clean.startsWith(e.term.toLowerCase())
-      );
-    }
-    return found || null;
-  }
-
-  function openDictionaryPopover(termQuery, anchorEl) {
-    const entry = findDictionaryEntry(termQuery);
-    const pop = document.getElementById("dictPopover");
-    if (!entry) {
-      showToast(`"${termQuery}" is not in the C1 glossary — check the UK Dictionary drawer.`);
-      return;
-    }
-    currentPopoverEntry = entry;
-    document.getElementById("dictPopWord").textContent = entry.term;
-    document.getElementById("dictPopIpa").textContent = entry.ipa;
-    document.getElementById("dictPopPos").textContent = `${entry.pos} · ${entry.cat}`;
-    document.getElementById("dictPopDef").textContent = entry.def;
-    document.getElementById("dictPopEx").textContent = `“${entry.ex}”`;
-
-    pop.classList.add("open");
-
-    if (anchorEl && anchorEl.getBoundingClientRect) {
-      const rect = anchorEl.getBoundingClientRect();
-      const popW = 330;
-      const popH = pop.offsetHeight || 220;
-      let left = rect.left;
-      if (left + popW > window.innerWidth - 12) {
-        left = window.innerWidth - popW - 12;
-      }
-      if (left < 12) left = 12;
-
-      let top = rect.bottom + 8;
-      if (top + popH > window.innerHeight - 12) {
-        top = Math.max(12, rect.top - popH - 8);
-      }
-      pop.style.left = `${left}px`;
-      pop.style.top = `${top}px`;
-    } else {
-      pop.style.left = "50%";
-      pop.style.top = "22%";
-      pop.style.transform = "translateX(-50%)";
-    }
-  }
-
-  function closeDictionaryPopover() {
-    const pop = document.getElementById("dictPopover");
-    pop.classList.remove("open");
-    pop.style.transform = "";
-  }
-
-  document.getElementById("closeDictPopoverBtn").addEventListener("click", closeDictionaryPopover);
-
-  document.getElementById("insertDictTermBtn").addEventListener("click", () => {
-    if (!currentPopoverEntry) return;
-    insertIntoTextarea(document.getElementById("essayDraft"), currentPopoverEntry.term);
-    closeDictionaryPopover();
-    showToast(`Inserted "${currentPopoverEntry.term}" into your paragraph.`);
-  });
-
-  document.addEventListener("click", (e) => {
-    const termEl = e.target.closest(".dict-term, [data-dict-term], [data-term]");
-    if (termEl) {
-      e.preventDefault();
-      e.stopPropagation();
-      const lookupKey = termEl.dataset.dictTerm || termEl.dataset.term || termEl.textContent;
-      openDictionaryPopover(lookupKey, termEl);
-      return;
-    }
-    const pop = document.getElementById("dictPopover");
-    if (pop.classList.contains("open") && !pop.contains(e.target)) {
-      closeDictionaryPopover();
-    }
-  });
-
-  let activeDictCat = "All";
-
-  function renderDictionaryDrawer() {
-    const search = document.getElementById("dictSearchInput").value.trim().toLowerCase();
-    const listEl = document.getElementById("dictDrawerList");
-    const filtered = DICTIONARY.filter((entry) => {
-      const catOk = activeDictCat === "All" || entry.cat === activeDictCat;
-      const textOk =
-        !search ||
-        entry.term.toLowerCase().includes(search) ||
-        entry.def.toLowerCase().includes(search) ||
-        entry.ex.toLowerCase().includes(search);
-      return catOk && textOk;
-    });
-
-    if (!filtered.length) {
-      listEl.innerHTML = `<p style="color: var(--muted); font-size: 0.88rem;">No matching terms found.</p>`;
-      return;
-    }
-
-    listEl.innerHTML = filtered
-      .map(
-        (entry) => `
-      <div class="dict-entry-card">
-        <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 6px;">
-          <strong style="color: var(--uk-navy); font-size: 0.96rem;">${entry.term}</strong>
-          <span style="font-size: 0.78rem; color: var(--uk-red);">${entry.ipa}</span>
-        </div>
-        <div style="font-size: 0.73rem; color: var(--muted); margin-bottom: 4px;">${entry.pos} · ${entry.cat}</div>
-        <div style="font-size: 0.85rem; color: var(--ink); margin-bottom: 5px;">${entry.def}</div>
-        <div style="font-size: 0.8rem; color: var(--ink-soft); font-style: italic;">“${entry.ex}”</div>
-      </div>`
-      )
-      .join("");
-  }
-
-  document.getElementById("openDictDrawerBtn").addEventListener("click", () => {
-    document.getElementById("dictDrawerBackdrop").classList.add("open");
-    renderDictionaryDrawer();
-  });
-
-  document.getElementById("closeDictDrawerBtn").addEventListener("click", () => {
-    document.getElementById("dictDrawerBackdrop").classList.remove("open");
-  });
-
-  document.getElementById("dictDrawerBackdrop").addEventListener("click", (e) => {
-    if (e.target.id === "dictDrawerBackdrop") {
-      document.getElementById("dictDrawerBackdrop").classList.remove("open");
-    }
-  });
-
-  document.getElementById("dictSearchInput").addEventListener("input", renderDictionaryDrawer);
-
-  document.querySelectorAll("#dictCatPills .cat-pill").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll("#dictCatPills .cat-pill").forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      activeDictCat = btn.dataset.cat;
-      renderDictionaryDrawer();
-    });
-  });
-
-  /* =========================================================
-     8. TEXT INSERTION HELPERS & STAGE 1/2/3 INTERACTIONS
-  ========================================================= */
-  function insertIntoTextarea(textarea, text) {
-    if (!textarea) return;
-    const start = textarea.selectionStart ?? textarea.value.length;
-    const end = textarea.selectionEnd ?? textarea.value.length;
-    const before = textarea.value.slice(0, start);
-    const after = textarea.value.slice(end);
-    const spacer = before.length > 0 && !/[\s\n]$/.test(before) ? " " : "";
-    textarea.value = before + spacer + text + after;
-    const newPos = (before + spacer + text).length;
-    textarea.focus();
-    textarea.setSelectionRange(newPos, newPos);
-    textarea.dispatchEvent(new Event("input"));
-  }
-
-  document.querySelectorAll(".starter-chip").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const target = document.getElementById(btn.dataset.insertTarget);
-      insertIntoTextarea(target, btn.dataset.insertText);
-    });
-  });
-
-  document.querySelectorAll(".conn-chip").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const targetId = document.querySelector('input[name="connTarget"]:checked').value;
-      insertIntoTextarea(document.getElementById(targetId), btn.dataset.conn);
-    });
-  });
-
-  function buildLexicalChips() {
-    const container = document.getElementById("lexicalBankChips");
-    container.innerHTML = LEXICAL_CHIPS.map(
-      (term) => `
-      <span class="lex-chip-wrap">
-        <button type="button" class="lex-insert" data-lex-insert="${term}" title="Insert into essay">${term}</button>
-        <button type="button" class="lex-info" data-dict-term="${term}" title="View British English definition">ⓘ</button>
-      </span>`
-    ).join("");
-
-    container.querySelectorAll("[data-lex-insert]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        insertIntoTextarea(document.getElementById("essayDraft"), btn.dataset.lexInsert);
-      });
-    });
-  }
-
-  document.getElementById("lookupSelectionBtn").addEventListener("click", (e) => {
-    const ta = document.getElementById("essayDraft");
-    const selected = ta.value.slice(ta.selectionStart, ta.selectionEnd).trim();
-    if (!selected) {
-      showToast("Highlight a word in your paragraph first, then click Look up.");
-      return;
-    }
-    openDictionaryPopover(selected, e.currentTarget);
-  });
-
-  document.querySelectorAll("[data-side-tab]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll("[data-side-tab]").forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      const tab = btn.dataset.sideTab;
-      document.getElementById("sideLexiconView").style.display = tab === "lexicon" ? "block" : "none";
-      document.getElementById("sideOutlineView").style.display = tab === "outline" ? "block" : "none";
-      if (tab === "outline") refreshSideOutline();
-    });
-  });
-
-  function refreshSideOutline() {
-    document.getElementById("refAngle").textContent = state.comparativeAngle.trim() || "No angle entered yet.";
-    document.getElementById("refBlock1").textContent = state.outlineBlock1.trim() || "No notes yet.";
-    document.getElementById("refBlock2").textContent = state.outlineBlock2.trim() || "No notes yet.";
-  }
-
-  /* =========================================================
-     9. WORD COUNT, PARAGRAPH COACH & UK/US SPELLING DETECTOR
-  ========================================================= */
-  function countWords(text) {
-    const trimmed = text.trim();
-    if (!trimmed) return 0;
-    return trimmed.split(/\s+/).length;
-  }
-
-  function analyseSpellingConsistency(text) {
-    const lower = text.toLowerCase();
-    const ukFound = [];
-    const usFound = [];
-
-    SPELLING_PAIRS.forEach((pair) => {
-      const ukRe = new RegExp(`\\b${pair.uk}\\b`, "i");
-      const usRe = new RegExp(`\\b${pair.us}\\b`, "i");
-      if (ukRe.test(lower)) ukFound.push(pair.uk);
-      if (usRe.test(lower)) usFound.push(pair.us);
-    });
-
-    if (ukFound.length > 0 && usFound.length > 0) {
-      return {
-        status: "mixed",
-        label: `Mixed UK & US spelling detected (UK: ${ukFound.join(", ")} vs. US: ${usFound.join(", ")}) — choose one variety throughout.`
-      };
-    }
-    if (ukFound.length > 0) {
-      return {
-        status: "uk",
-        label: `Consistent British English spelling detected (${ukFound.join(", ")})`
-      };
-    }
-    if (usFound.length > 0) {
-      return {
-        status: "us",
-        label: `Consistent American English spelling detected (${usFound.join(", ")})`
-      };
-    }
-    return {
-      status: "none",
-      label: "No UK/US variant pairs detected yet"
-    };
-  }
-
-  function updateEssayMetrics() {
-    const text = state.essayDraft || "";
-    const words = countWords(text);
-    document.getElementById("wordCountNum").textContent = words;
-
-    const pct = Math.min(100, Math.round((words / 220) * 100));
-    const fill = document.getElementById("wordMeterFill");
-    const status = document.getElementById("wordCountStatus");
-    fill.style.width = `${pct}%`;
-
-    if (words === 0) {
-      fill.style.backgroundColor = "var(--uk-navy)";
-      status.textContent = "Aim for 180–220 words";
-      status.style.color = "var(--muted)";
-    } else if (words < 180) {
-      fill.style.backgroundColor = "#D97706";
-      status.textContent = `${180 - words} words below minimum target`;
-      status.style.color = "#B45309";
-    } else if (words <= 220) {
-      fill.style.backgroundColor = "#15803D";
-      status.textContent = "Right inside the 180–220 word target!";
-      status.style.color = "#15803D";
-    } else {
-      fill.style.backgroundColor = "#C8102E";
-      status.textContent = `${words - 220} words over target — tighten phrasing`;
-      status.style.color = "#C8102E";
-    }
-
-    const sp = analyseSpellingConsistency(text);
-    const hintEl = document.getElementById("liveSpellingHint");
-    hintEl.textContent = sp.label;
-    hintEl.style.color = sp.status === "mixed" ? "#B45309" : sp.status === "none" ? "var(--muted)" : "#15803D";
-
-    const coach = document.getElementById("paragraphCoachList");
-    const tips = [];
-    const sentences = text.split(/[.!?]+/).filter((s) => s.trim().length > 0);
-    const hasLinkWords = /\b(whereas|conversely|by contrast|however|nevertheless|although|while|similarly|consequently|in turn|moreover|furthermore)\b/i.test(text);
-    const mentionsUK = /\b(britain|british|united kingdom|empire|royal navy|commonwealth)\b/i.test(text);
-    const mentionsUS = /\b(america|american|united states|u\.s\.|manifest destiny|mahan|hawaii|panama)\b/i.test(text);
-
-    if (words === 0) {
-      tips.push("Start drafting to see live structural feedback on length, sentence rhythm, and comparative connectors.");
-    } else {
-      if (!mentionsUK || !mentionsUS) {
-        tips.push("Cross-referencing check: make sure both British and American imperialism appear explicitly in your analysis.");
-      } else {
-        tips.push("Both powers are referenced — verify that you compare them directly rather than splitting them into two separate halves.");
-      }
-      if (!hasLinkWords) {
-        tips.push("Add explicit contrast or concession connectors (e.g. whereas, conversely, although, nevertheless) to articulate your comparison.");
-      } else {
-        tips.push("Comparative/analytical link words detected — check that each connector introduces a clear logical shift.");
-      }
-      if (sentences.length > 0) {
-        const avg = Math.round(words / sentences.length);
-        tips.push(`Sentence rhythm: ${sentences.length} sentence(s), averaging ~${avg} words per sentence (C1 prose typically blends 18–30 word complex sentences).`);
-      }
-    }
-    coach.innerHTML = tips.map((t) => `<li>${t}</li>`).join("");
-  }
-
-  /* =========================================================
-     10. STAGE 4 PREVIEW, HIGHLIGHTER & SEALED PDF GENERATOR
-  ========================================================= */
-  function escapeHtml(str) {
-    return str
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
-  }
-
-  function refreshStage4Preview() {
-    const text = state.essayDraft || "";
-    const words = countWords(text);
-    document.getElementById("stage4WordCount").textContent = `(${words} words)`;
-
-    const previewBox = document.getElementById("draftPreviewBox");
-    if (!text.trim()) {
-      previewBox.textContent = "No paragraph drafted yet — return to Stage 3 or click 'Edit text inline' to write your response.";
-    } else {
-      let safeHtml = escapeHtml(text);
-      const rawTerms = (state.highlightTerms || "")
-        .split(",")
-        .map((t) => t.trim())
-        .filter((t) => t.length >= 2);
-      rawTerms.forEach((term) => {
-        const escapedTerm = term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-        const re = new RegExp(`(${escapedTerm})`, "gi");
-        safeHtml = safeHtml.replace(re, `<span class="hl-keyword">$1</span>`);
-      });
-      previewBox.innerHTML = safeHtml;
-    }
-
-    const sp = analyseSpellingConsistency(text);
-    const spEl = document.getElementById("spellingDetectorStatus");
-    spEl.textContent = sp.label;
-    spEl.className = "spelling-status " + (sp.status === "mixed" ? "warn" : sp.status === "none" ? "neutral" : "ok");
-
-    const badge = document.getElementById("stage4StatusBadge");
-    const banner = document.getElementById("completionBanner");
-    if (state.completed) {
-      badge.textContent = "Completed · Ready";
-      badge.style.background = "#DCFCE7";
-      badge.style.color = "#166534";
-      badge.style.borderColor = "#86EFAC";
-      banner.classList.add("visible");
-    } else {
-      badge.textContent = "In Review";
-      badge.style.background = "#FFF1F2";
-      badge.style.color = "var(--us-red)";
-      badge.style.borderColor = "#FECDD3";
-      banner.classList.remove("visible");
-    }
-  }
-
-  let inlineEditing = false;
-  document.getElementById("toggleInlineEditBtn").addEventListener("click", () => {
-    const previewBox = document.getElementById("draftPreviewBox");
-    const inlineArea = document.getElementById("inlineEditArea");
-    const btn = document.getElementById("toggleInlineEditBtn");
-
-    inlineEditing = !inlineEditing;
-    if (inlineEditing) {
-      inlineArea.value = state.essayDraft;
-      previewBox.style.display = "none";
-      inlineArea.style.display = "block";
-      inlineArea.focus();
-      btn.textContent = "Done editing";
-    } else {
-      state.essayDraft = inlineArea.value;
-      document.getElementById("essayDraft").value = state.essayDraft;
-      saveState();
-      updateEssayMetrics();
-      refreshStage4Preview();
-      inlineArea.style.display = "none";
-      previewBox.style.display = "block";
-      btn.textContent = "Edit text inline";
-    }
-  });
-
-  document.getElementById("inlineEditArea").addEventListener("input", (e) => {
-    state.essayDraft = e.target.value;
-    document.getElementById("essayDraft").value = state.essayDraft;
-    saveState();
-    updateEssayMetrics();
-  });
-
-  document.getElementById("markCompleteBtn").addEventListener("click", () => {
-    state.completed = true;
-    saveState();
-    refreshStage4Preview();
-    showToast("Marked complete! Click 'Download Sealed PDF Worksheet (.pdf)' for Pearltrees.");
-  });
-
-  /* Compute tamper-evident integrity seal code */
-  function computeIntegritySeal() {
-    const raw = [
-      state.studentName.trim(),
-      state.studentClass.trim(),
-      String(state.tabExits || 0),
-      String(countWords(state.essayDraft || "")),
-      (state.essayDraft || "").trim().slice(0, 80)
-    ].join("|");
-    let hash = 2166136261;
-    for (let i = 0; i < raw.length; i++) {
-      hash ^= raw.charCodeAt(i);
-      hash = Math.imul(hash, 16777619);
-    }
-    return `AMC-${(hash >>> 0).toString(16).toUpperCase().padStart(8, "0")}-E${state.tabExits || 0}`;
-  }
-
-  /* Sanitise text to WinAnsi / ASCII-safe PDF characters */
-  function toPdfAscii(str) {
-    return (str || "")
-      .replace(/[’‘]/g, "'")
-      .replace(/[“”]/g, '"')
-      .replace(/[—–]/g, "-")
-      .replace(/…/g, "...")
-      .replace(/·/g, "|")
-      .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "")
-      .replace(/[^\x20-\x7E\n]/g, " ");
-  }
-
-  function escapePdfStr(str) {
-    return str.replace(/\\/g, "\\\\").replace(/\(/g, "\\(").replace(/\)/g, "\\)");
-  }
-
-  function wrapPdfLines(text, maxChars) {
-    const clean = toPdfAscii(text);
-    const rawLines = clean.split(/\r?\n/);
-    const out = [];
-    rawLines.forEach((rawLine) => {
-      const trimmed = rawLine.trim();
-      if (!trimmed) {
-        out.push("");
-        return;
-      }
-      const words = trimmed.split(/\s+/);
-      let current = "";
-      words.forEach((w) => {
-        if (!current) {
-          current = w;
-        } else if (current.length + 1 + w.length <= maxChars) {
-          current += " " + w;
-        } else {
-          out.push(current);
-          current = w;
-        }
-      });
-      if (current) out.push(current);
-    });
-    return out;
-  }
-
-  /* Self-contained client-side multi-page PDF generator */
-  function generateSealedPdfBlob() {
-    const sp = analyseSpellingConsistency(state.essayDraft || "");
-    const words = countWords(state.essayDraft || "");
-    const seal = computeIntegritySeal();
-    const generatedAt = new Date().toLocaleString("en-GB", {
-      dateStyle: "medium",
-      timeStyle: "short"
-    });
-    const exitLog = state.exitTimestamps.length ? state.exitTimestamps.join(", ") : "None recorded";
-
-    const lines = [];
-    const addSection = (title, bodyText, indent = "") => {
-      lines.push({ text: title, bold: true, color: "navy" });
-      const wrapped = wrapPdfLines(bodyText || "-", 84);
-      wrapped.forEach((l) => lines.push({ text: indent + l, bold: false, color: "ink" }));
-      lines.push({ text: "", bold: false, color: "ink" });
-    };
-
-    lines.push({ text: "TERMINALE AMC | COMPARATIVE IMPERIALISM WORKSHOP (UK & US)", bold: true, color: "navy" });
-    lines.push({ text: `Generated: ${generatedAt}  |  Verification Seal: ${seal}`, bold: true, color: "crimson" });
-    lines.push({ text: "----------------------------------------------------------------------------------------", bold: false, color: "muted" });
-    lines.push({ text: `Student: ${toPdfAscii(state.studentName.trim() || "Not specified")}    |    Class: ${toPdfAscii(state.studentClass.trim() || "Not specified")}`, bold: true, color: "ink" });
-    lines.push({ text: `Status: ${state.completed ? "Completed & Ready for Pearltrees" : "Draft / In Review"}    |    Word Count: ${words} words (Target: 180-220)`, bold: false, color: "ink" });
-    lines.push({ text: `Spelling Variety Audit: ${toPdfAscii(sp.label)}`, bold: false, color: "ink" });
-    lines.push({ text: `Tab-Exit Integrity Log: ${state.tabExits || 0} tab exit(s) recorded [${toPdfAscii(exitLog)}]`, bold: true, color: (state.tabExits || 0) > 0 ? "crimson" : "navy" });
-    lines.push({ text: "----------------------------------------------------------------------------------------", bold: false, color: "muted" });
-    lines.push({ text: "", bold: false, color: "ink" });
-
-    addSection("FINAL ANALYTICAL PARAGRAPH", state.essayDraft.trim() || "[No paragraph written yet]");
-    addSection("STAGE 1 | COMPARATIVE ANGLE (THESIS)", state.comparativeAngle.trim() || "-");
-    addSection(
-      "STAGE 1 | VIDEO 1 NOTES (THE BRITISH EMPIRE)",
-      `1. Drivers: ${state.ukDrivers.trim() || "-"}\n2. Tools of control: ${state.ukTools.trim() || "-"}\n3. Decline & legacy: ${state.ukLimits.trim() || "-"}`
-    );
-    addSection(
-      "STAGE 1 | VIDEO 2 NOTES (AMERICAN IMPERIALISM)",
-      `1. Drivers: ${state.usDrivers.trim() || "-"}\n2. Tools of control: ${state.usTools.trim() || "-"}\n3. Turning point & legacy: ${state.usLimits.trim() || "-"}`
-    );
-    addSection(
-      "STAGE 2 | TWO-BLOCK ANALYTICAL OUTLINE",
-      `Block 1 (Comparative Dynamics):\n${state.outlineBlock1.trim() || "-"}\n\nBlock 2 (Contemporary Echo):\n${state.outlineBlock2.trim() || "-"}`
-    );
-
-    const checkedLabels = [
-      state.checks.chk1 ? "[X] 1. Genuine Cross-Referencing (Synthesis)" : "[ ] 1. Genuine Cross-Referencing (Synthesis)",
-      state.checks.chk2 ? "[X] 2. Conceptual Precision (AMC)" : "[ ] 2. Conceptual Precision (AMC)",
-      state.checks.chk3 ? "[X] 3. Nuanced & Balanced Argumentation" : "[ ] 3. Nuanced & Balanced Argumentation",
-      state.checks.chk4 ? "[X] 4. Syntactic Variety & Spelling Consistency" : "[ ] 4. Syntactic Variety & Spelling Consistency",
-      state.checks.chk5 ? "[X] 5. Target Word Count (180-220 Words)" : "[ ] 5. Target Word Count (180-220 Words)"
-    ].join("\n");
-    addSection("STAGE 4 | C1 QUALITY ASSURANCE SELF-CHECKLIST", checkedLabels);
-
-    /* Paginate into A4 pages (595 x 842 pt) */
-    const linesPerPage = 48;
-    const pages = [];
-    for (let i = 0; i < lines.length; i += linesPerPage) {
-      pages.push(lines.slice(i, i + linesPerPage));
-    }
-    if (pages.length === 0) pages.push([{ text: "", bold: false, color: "ink" }]);
-
-    const objects = [];
-    const addObj = (content) => {
-      objects.push(content);
-      return objects.length;
-    };
-
-    const catalogId = addObj("");
-    const pagesId = addObj("");
-    const fontRegularId = addObj("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>");
-    const fontBoldId = addObj("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>");
-
-    const pageIds = [];
-
-    pages.forEach((pageLines, pageIdx) => {
-      const ops = [];
-      /* Top transatlantic header bar */
-      ops.push("0.004 0.129 0.412 rg 42 802 255 6 re f");
-      ops.push("0.784 0.063 0.180 rg 297 802 256 6 re f");
-
-      let y = 780;
-      pageLines.forEach((item) => {
-        if (item.color === "navy") ops.push("0.004 0.129 0.412 rg");
-        else if (item.color === "crimson") ops.push("0.784 0.063 0.180 rg");
-        else if (item.color === "muted") ops.push("0.45 0.50 0.58 rg");
-        else ops.push("0.08 0.10 0.15 rg");
-
-        const fontRef = item.bold ? "/F2" : "/F1";
-        const fontSize = item.bold ? 10 : 9.5;
-        ops.push(`BT ${fontRef} ${fontSize} Tf 45 ${y} Td (${escapePdfStr(item.text)}) Tj ET`);
-        y -= 14.5;
-      });
-
-      /* Footer with page number and integrity seal */
-      ops.push("0.45 0.50 0.58 rg");
-      ops.push(
-        `BT /F1 8 Tf 45 28 Td (${escapePdfStr(`Page ${pageIdx + 1} of ${pages.length}  |  Tab Exits: ${state.tabExits || 0}  |  Seal: ${seal}`)}) Tj ET`
-      );
-
-      const streamData = ops.join("\n");
-      const contentId = addObj(`<< /Length ${streamData.length} >>\nstream\n${streamData}\nendstream`);
-      const pageId = addObj(
-        `<< /Type /Page /Parent ${pagesId} 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 ${fontRegularId} 0 R /F2 ${fontBoldId} 0 R >> >> /Contents ${contentId} 0 R >>`
-      );
-      pageIds.push(pageId);
-    });
-
-    objects[catalogId - 1] = `<< /Type /Catalog /Pages ${pagesId} 0 R >>`;
-    objects[pagesId - 1] = `<< /Type /Pages /Kids [${pageIds.map((id) => `${id} 0 R`).join(" ")}] /Count ${pageIds.length} >>`;
-
-    let pdf = "%PDF-1.4\n";
-    const offsets = [0];
-    objects.forEach((objBody, idx) => {
-      offsets.push(pdf.length);
-      pdf += `${idx + 1} 0 obj\n${objBody}\nendobj\n`;
-    });
-
-    const xrefStart = pdf.length;
-    pdf += `xref\n0 ${objects.length + 1}\n`;
-    pdf += "0000000000 65535 f \n";
-    for (let i = 1; i < offsets.length; i++) {
-      pdf += `${String(offsets[i]).padStart(10, "0")} 00000 n \n`;
-    }
-    pdf += `trailer\n<< /Size ${objects.length + 1} /Root ${catalogId} 0 R >>\nstartxref\n${xrefStart}\n%%EOF`;
-
-    return new Blob([pdf], { type: "application/pdf" });
-  }
-
-  document.getElementById("downloadPdfBtn").addEventListener("click", () => {
-    const blob = generateSealedPdfBlob();
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    const safeName = (state.studentName.trim() || "student").replace(/[^a-z0-9_-]/gi, "_");
-    a.href = url;
-    a.download = `AMC_Imperialism_${safeName}.pdf`;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-    showToast("Sealed PDF worksheet downloaded! Upload it to your Pearltrees folder.");
-  });
-
-  function copyWithFallback(textToCopy, successMessage) {
-    const fallbackBox = document.getElementById("fallbackCopyBox");
-    const fallbackTa = document.getElementById("fallbackCopyTextarea");
-    fallbackTa.value = textToCopy;
-    fallbackBox.classList.add("visible");
-
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard
-        .writeText(textToCopy)
-        .then(() => showToast(successMessage))
-        .catch(() => {
-          fallbackTa.focus();
-          fallbackTa.select();
-          showToast("Select & copy from the text box below (Ctrl+C / Cmd+C).");
-        });
-    } else {
-      fallbackTa.focus();
-      fallbackTa.select();
-      showToast("Select & copy from the text box below (Ctrl+C / Cmd+C).");
-    }
-  }
-
-  document.getElementById("copyParagraphOnlyBtn").addEventListener("click", () => {
-    const sp = analyseSpellingConsistency(state.essayDraft || "");
-    const seal = computeIntegritySeal();
-    const exitNote = `\n\n[AMC Workshop Audit · Words: ${countWords(state.essayDraft || "")} | Tab exits: ${state.tabExits || 0} | ${sp.label} | Seal: ${seal}]`;
-    const payload = (state.essayDraft.trim() || "[No paragraph written yet]") + exitNote;
-    copyWithFallback(payload, "Final paragraph + verification stamp copied!");
-  });
-
-  /* =========================================================
-     11. TWO-STEP CLEAR WORK BUTTON
-  ========================================================= */
-  let clearConfirmArmed = false;
-  let clearResetTimeout = null;
-  document.getElementById("clearAllBtn").addEventListener("click", (e) => {
-    const btn = e.currentTarget;
-    if (!clearConfirmArmed) {
-      clearConfirmArmed = true;
-      btn.textContent = "Confirm clear?";
-      btn.style.color = "#C8102E";
-      clearResetTimeout = setTimeout(() => {
-        clearConfirmArmed = false;
-        btn.textContent = "Clear work";
-        btn.style.color = "";
-      }, 3500);
-      return;
-    }
-    clearTimeout(clearResetTimeout);
-    localStorage.removeItem(STORAGE_KEY);
-    location.reload();
-  });
-
-  /* =========================================================
-     12. BIND FORM INPUTS & INITIALISE
-  ========================================================= */
-  function bindInputs() {
-    const textFields = [
-      "studentName",
-      "studentClass",
-      "ukDrivers",
-      "ukTools",
-      "ukLimits",
-      "usDrivers",
-      "usTools",
-      "usLimits",
-      "comparativeAngle",
-      "outlineBlock1",
-      "outlineBlock2",
-      "essayDraft",
-      "highlightTermsInput"
-    ];
-
-    textFields.forEach((id) => {
-      const el = document.getElementById(id);
-      const stateKey = id === "highlightTermsInput" ? "highlightTerms" : id;
-      el.value = state[stateKey] || "";
-      el.addEventListener("input", () => {
-        state[stateKey] = el.value;
-        saveState();
-        if (id === "essayDraft") {
-          updateEssayMetrics();
-        }
-        if (id === "highlightTermsInput") {
-          refreshStage4Preview();
-        }
-      });
-    });
-
-    const s1Chk = document.getElementById("stage1CompareCheck");
-    s1Chk.checked = Boolean(state.stage1CompareCheck);
-    s1Chk.addEventListener("change", () => {
-      state.stage1CompareCheck = s1Chk.checked;
-      saveState();
-    });
-
-    document.querySelectorAll(".c1-check").forEach((chk) => {
-      chk.checked = Boolean(state.checks[chk.id]);
-      chk.addEventListener("change", () => {
-        state.checks[chk.id] = chk.checked;
-        saveState();
-      });
-    });
-  }
-
-  loadState();
-  buildLexicalChips();
-  bindInputs();
-  updateTimerUI();
-  renderTabExits();
-  updateEssayMetrics();
-  setStage(state.activeStage || 1);
-})();
+  $('#tSteps').innerHTML='<thead><tr><th>Étape</th><th>Temps passé</th><th>Prévu</th><th>Résultat</th><th>Statut</th></tr></thead><tbody>'+[1,2,3,4,5].map(i=>{
+    const st=S.stepStart[i],en=S.stepEnd[i],t=st?(en||S.ended||Date.now())-st:0,fin=!!en&&done(i);
+    return `<tr><td>${STEPS[i].name}</td><td class="n">${st?mmss(t):'-'}</td><td class="n">${STEPS[i].min}:00</td><td>${res[i-1]}</td><td>${!st?pill(false,'Non commencée'):fin?pill(true,'Terminée'):pill(null,'Inachevée')}</td></tr>`;}).join('')+'</tbody>';
+  $('#tRw').innerHTML='<thead><tr><th>Phrase</th><th>Version de l\'élève</th><th>Mots</th><th>Objectif</th></tr></thead><tbody>'+RW.map((r,i)=>{const t=S.rw[i]||'',n=wc(t);
+    return `<tr><td>${i+1}</td><td class="rwtxt">${t?esc(t):'<i class="hint">non rédigée</i>'}</td><td class="n">${n}</td><td>${!S.rwShown.includes(i)?pill(null,'Non validée'):n<=r[2]?pill(true,'≤ '+r[2]+' ✓'):pill(false,'> '+r[2])}</td></tr>`;}).join('')+'</tbody>';
+  const F=feedback(),ul=a=>'<ul>'+a.map(x=>`<li>${x}</li>`).join('')+'</ul>';
+  $('#fb').innerHTML=`<div class="card plus"><h3>Points forts</h3>${ul(F.P)}</div><div class="card moins"><h3>Points à travailler</h3>${ul(F.M)}</div><div class="card go"><h3>Pour progresser</h3>${ul(F.G)}</div>`;
+  $('#bOwn').innerHTML=(S.favs.length?'<ul>'+S.favs.map(i=>`<li class="rwtxt">${Q[i][0]}</li>`).join('')+'</ul>':'<p class="hint">Aucune phrase choisie.</p>')+
+    `<p style="margin:10px 0 0"><b>Phrase personnelle :</b> <span class="rwtxt">${S.own?esc(S.own):'<i class="hint">non rédigée</i>'}</span></p>`;
+}
+$('#copy').addEventListener('click',()=>{
+  const dur=(S.ended||Date.now())-S.started;
+  const txt=[`Bilan atelier B2 → C1 · ${S.name}`,`Durée : ${mmss(dur)} / 50:00${S.timeout?' (temps écoulé)':''}`,
+    `Passages explorés : ${S.seen.length} / ${HLN}`,`Règles lues : ${S.rules.length} / 6`,
+    ...RW.map((r,i)=>`Réécriture ${i+1} (${wc(S.rw[i]||'')} mots, objectif ${r[2]}) : ${S.rw[i]||'-'}`),
+    `Association : ${S.mDone.length} / 8, ${S.mErr} erreurs`,`Défi : ${S.gFirst===null?'non fait':S.gFirst+' / 8 (1re tentative)'}`,
+    `Phrase personnelle : ${S.own||'-'}`,...(()=>{const F=feedback(),s=x=>x.replace(/<[^>]+>/g,'');return ['Points forts :',...F.P.map(x=>'+ '+s(x)),'Points à travailler :',...F.M.map(x=>'- '+s(x)),'Pour progresser :',...F.G.map(x=>'> '+s(x))];})(),`Sorties de page : ${S.leaves} (${mmss(S.awayMs)}) · rechargements : ${S.reloads}`].join('\n');
+  try{navigator.clipboard.writeText(txt).then(()=>$('#copyMsg').textContent='Bilan copié.',()=>$('#copyMsg').textContent='Copie impossible ici.');}catch(e){$('#copyMsg').textContent='Copie impossible ici.';}
+});
+
+/* ---------- démarrage ---------- */
+if(S.cur===7)openBilan();
+else if(S.ended)show(6);
+else if(S.started)show(S.cur||1);
+else show(0);
+clock();
+}
 </script>
 </body>
 </html>
